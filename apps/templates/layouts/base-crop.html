@@ -1,0 +1,86 @@
+<!--
+=========================================================
+* AgriChainBd - Bangladesh Crop Price Dashboard
+* Agricultural Marketplace Platform
+* Created by AgriChainBd Team
+=========================================================
+-->
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  
+  <title>
+    কৃষকের ন্যায্য দাম - {% block title %} কৃষি বাজার মূল্য {% endblock %}
+  </title>
+
+  <!-- Favicon -->
+  <link rel="icon" href="{{ url_for('static', filename='assets/img/brand/favicon.png') }}" type="image/png">
+  
+  <!-- Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@300;400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Icons -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/vendor/nucleo/css/nucleo.css') }}" type="text/css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/vendor/@fortawesome/fontawesome-free/css/all.min.css') }}" type="text/css">
+  
+  <!-- AgriChainBd Dashboard CSS (Bootstrap 4 based design system) -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/argon.css') }}?v=1.2.0" type="text/css">
+  
+  <!-- Google Maps API -->
+  <!-- Note: Loaded only on map.html page, not in base template -->
+
+  <!-- Custom Styles for Bangla -->
+  <style>
+    body {
+      font-family: 'Noto Sans Bengali', 'Open Sans', sans-serif;
+    }
+    .bangla-text {
+      font-family: 'Noto Sans Bengali', sans-serif;
+      font-size: 1.1em;
+    }
+    .btn-bangla {
+      font-family: 'Noto Sans Bengali', sans-serif;
+      font-size: 1em;
+      padding: 0.75rem 1.5rem;
+    }
+    .card-title-bangla {
+      font-family: 'Noto Sans Bengali', sans-serif;
+      font-weight: 600;
+      font-size: 1.2em;
+    }
+  </style>
+
+  <!-- Specific CSS goes HERE -->
+  {% block stylesheets %}{% endblock stylesheets %}
+
+</head>
+
+<body class="">
+
+  {% include "includes/sidenav-crop.html" %}
+
+  <div class="main-content" id="panel">
+
+    {% include "includes/navigation-crop.html" %}
+
+    {% block content %}{% endblock content %}
+
+  </div>
+
+  {% include "includes/scripts.html" %}
+
+  <!-- Specific JS goes HERE --> 
+  {% block javascripts %}{% endblock javascripts %}
+
+  <!-- AgriChainBd Dashboard JS (Bootstrap 4 + custom components) -->
+  <script src="{{ url_for('static', filename='assets/js/argon.js') }}?v=1.2.0"></script>
+
+</body>
+
+</html>
+

@@ -1,0 +1,263 @@
+{% extends 'layouts/base-crop.html' %}
+
+{% block title %} বাংলাদেশ মানচিত্র {% endblock title %}
+
+{% block content %}
+
+    <!-- Header -->
+    <div class="header bg-primary pb-6">
+      <div class="container-fluid">
+        <div class="header-body">
+          <div class="row align-items-center py-4">
+            <div class="col-lg-6 col-7">
+              <h6 class="h2 text-white d-inline-block mb-0 bangla-text">বাংলাদেশ মানচিত্র</h6>
+              <nav aria-label="breadcrumb" class="d-none d-md-inline-block ml-md-4">
+                <ol class="breadcrumb breadcrumb-links breadcrumb-dark">
+                  <li class="breadcrumb-item"><a href="/"><i class="fas fa-home"></i></a></li>
+                  <li class="breadcrumb-item active bangla-text" aria-current="page">মানচিত্র</li>
+                </ol>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Page content -->
+    <div class="container-fluid mt--6">
+      
+      <!-- Map Controls -->
+      <div class="row mb-4">
+        <div class="col-12">
+          <div class="card shadow">
+            <div class="card-header bg-transparent">
+              <h3 class="mb-0 bangla-text card-title-bangla">মানচিত্র ফিল্টার</h3>
+            </div>
+            <div class="card-body">
+              <div class="row">
+                <div class="col-md-3">
+                  <label class="form-control-label bangla-text">ফসল</label>
+                  <select class="form-control" id="mapCropSelect">
+                    <option value="">সব ফসল</option>
+                    <option value="rice">চাল</option>
+                    <option value="lentil">ডাল</option>
+                    <option value="potato">আলু</option>
+                    <option value="onion">পেঁয়াজ</option>
+                    <option value="wheat">গম</option>
+                    <option value="green_chili">কাঁচা মরিচ</option>
+                  </select>
+                </div>
+                <div class="col-md-3">
+                  <label class="form-control-label bangla-text">মূল্য ধরন</label>
+                  <select class="form-control" id="mapPriceType">
+                    <option value="all">সব</option>
+                    <option value="gov">সরকারি</option>
+                    <option value="agent">এজেন্ট</option>
+                  </select>
+                </div>
+                <div class="col-md-3">
+                  <label class="form-control-label bangla-text">মূল্য পরিসর</label>
+                  <select class="form-control" id="mapPriceRange">
+                    <option value="all">সব</option>
+                    <option value="low">নিম্ন (০-৫০)</option>
+                    <option value="medium">মধ্যম (৫০-১০০)</option>
+                    <option value="high">উচ্চ (১০০+)</option>
+                  </select>
+                </div>
+                <div class="col-md-3">
+                  <label class="form-control-label bangla-text">কার্যক্রম</label>
+                  <div>
+                    <button class="btn btn-primary btn-block btn-bangla" onclick="updateMap()">
+                      <i class="ni ni-refresh mr-1"></i>আপডেট করুন
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Map Container -->
+      <div class="row">
+        <div class="col-12">
+          <div class="card shadow">
+            <div class="card-header bg-transparent">
+              <h3 class="mb-0 bangla-text card-title-bangla">জেলা-ভিত্তিক মূল্য মানচিত্র</h3>
+            </div>
+            <div class="card-body">
+              <div id="bangladeshMap" style="height: 600px; width: 100%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- District Info Panel -->
+      <div class="row mt-4">
+        <div class="col-12">
+          <div class="card shadow">
+            <div class="card-header bg-transparent">
+              <h3 class="mb-0 bangla-text card-title-bangla">জেলা তথ্য</h3>
+            </div>
+            <div class="card-body">
+              <div class="row" id="districtInfoPanel">
+                <!-- District info cards will be populated here -->
+                <div class="col-md-3 mb-3">
+                  <div class="card border-0 shadow-sm">
+                    <div class="card-body text-center">
+                      <h5 class="bangla-text">ঢাকা</h5>
+                      <p class="text-muted mb-1 bangla-text">চাল: ৬০ টাকা/কেজি</p>
+                      <p class="text-muted mb-0 bangla-text">আলু: ২৮ টাকা/কেজি</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                  <div class="card border-0 shadow-sm">
+                    <div class="card-body text-center">
+                      <h5 class="bangla-text">চট্টগ্রাম</h5>
+                      <p class="text-muted mb-1 bangla-text">চাল: ৬২ টাকা/কেজি</p>
+                      <p class="text-muted mb-0 bangla-text">পেঁয়াজ: ৮৭ টাকা/কেজি</p>
+                    </div>
+                  </div>
+                </div>
+                <!-- More districts -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {% include "includes/footer.html" %}
+
+    </div>
+
+{% endblock content %}
+
+{% block javascripts %}
+<!-- Load Google Maps API -->
+<!-- Note: For production, replace YOUR_API_KEY with your actual Google Maps API key -->
+<!-- For development/demo, you can use a placeholder or get free API key from Google Cloud Console -->
+<script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&libraries=places&callback=initMap" async defer></script>
+
+<script>
+  let map;
+  
+  // Initialize Google Map
+  function initMap() {
+    try {
+      // Bangladesh center coordinates (Dhaka - capital city)
+      const bangladeshCenter = { lat: 23.8103, lng: 90.4125 };
+      
+      // Bangladesh bounds for proper fit
+      const bangladeshBounds = new google.maps.LatLngBounds(
+        new google.maps.LatLng(20.7433, 88.0844), // Southwest corner
+        new google.maps.LatLng(26.6314, 92.6732)  // Northeast corner
+      );
+      
+      // Create map
+      map = new google.maps.Map(document.getElementById('bangladeshMap'), {
+        zoom: 7,
+        center: bangladeshCenter,
+        mapTypeId: 'roadmap',
+        mapTypeControl: true,
+        streetViewControl: false,
+        fullscreenControl: true,
+        restriction: {
+          latLngBounds: bangladeshBounds,
+          strictBounds: false
+        }
+      });
+
+      // Fit map to Bangladesh bounds
+      map.fitBounds(bangladeshBounds);
+
+      // District coordinates for Phase-1 (8 districts)
+      // Coordinates are for district headquarters/capital cities
+      const districts = [
+      { name: 'ঢাকা', name_en: 'Dhaka', lat: 23.8103, lng: 90.4125, price: 60, crop: 'চাল' },
+      { name: 'চট্টগ্রাম', name_en: 'Chattogram', lat: 22.3569, lng: 91.7832, price: 62, crop: 'চাল' },
+      { name: 'রাজশাহী', name_en: 'Rajshahi', lat: 24.3745, lng: 88.6042, price: 58, crop: 'চাল' },
+      { name: 'খুলনা', name_en: 'Khulna', lat: 22.8456, lng: 89.5403, price: 59, crop: 'চাল' },
+      { name: 'বরিশাল', name_en: 'Barishal', lat: 22.7010, lng: 90.3535, price: 61, crop: 'চাল' },
+      { name: 'সিলেট', name_en: 'Sylhet', lat: 24.8949, lng: 91.8687, price: 63, crop: 'চাল' },
+      { name: 'রংপুর', name_en: 'Rangpur', lat: 25.7439, lng: 89.2752, price: 57, crop: 'চাল' },
+      { name: 'ময়মনসিংহ', name_en: 'Mymensingh', lat: 24.7471, lng: 90.4203, price: 60, crop: 'চাল' }
+    ];
+
+    // Add markers for each district with color coding based on price
+    districts.forEach(district => {
+      // Color code based on price (green = low, yellow = medium, red = high)
+      let markerColor = '#28a745'; // Green (low)
+      if (district.price >= 60 && district.price < 62) {
+        markerColor = '#ffc107'; // Yellow (medium)
+      } else if (district.price >= 62) {
+        markerColor = '#dc3545'; // Red (high)
+      }
+
+      // Create custom marker icon
+      const markerIcon = {
+        path: google.maps.SymbolPath.CIRCLE,
+        scale: 10,
+        fillColor: markerColor,
+        fillOpacity: 0.8,
+        strokeColor: '#ffffff',
+        strokeWeight: 2
+      };
+
+      const marker = new google.maps.Marker({
+        position: { lat: district.lat, lng: district.lng },
+        map: map,
+        title: district.name,
+        icon: markerIcon,
+        animation: google.maps.Animation.DROP
+      });
+
+      // Info window with Bangla text
+      const infoWindow = new google.maps.InfoWindow({
+        content: `
+          <div class="bangla-text" style="padding: 10px; min-width: 200px;">
+            <h6 style="font-weight: bold; margin-bottom: 8px;">${district.name}</h6>
+            <p class="mb-1" style="font-size: 14px;">${district.crop}: <strong>${district.price} টাকা/কেজি</strong></p>
+            <a href="/price-dashboard?district=${encodeURIComponent(district.name_en)}" 
+               class="btn btn-sm btn-primary" 
+               style="margin-top: 5px; text-decoration: none;">
+              বিস্তারিত দেখুন
+            </a>
+          </div>
+        `
+      });
+
+      marker.addListener('click', () => {
+        infoWindow.open(map, marker);
+      });
+    });
+      
+    } catch (error) {
+      console.error('Error initializing map:', error);
+      // Show error message in map container
+      document.getElementById('bangladeshMap').innerHTML = `
+        <div style="display: flex; align-items: center; justify-content: center; height: 100%; background: #f8f9fa; border-radius: 4px;">
+          <div class="text-center p-4">
+            <i class="ni ni-map-big text-danger" style="font-size: 3rem;"></i>
+            <h5 class="bangla-text mt-3">মানচিত্র লোড করতে সমস্যা</h5>
+            <p class="bangla-text text-muted">Google Maps API key প্রয়োজন। দয়া করে API key যোগ করুন।</p>
+            <p class="text-sm text-muted">Development: Use placeholder key or get free API key from Google Cloud Console</p>
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  // Make initMap globally accessible for callback
+  window.initMap = initMap;
+
+  function updateMap() {
+    const crop = document.getElementById('mapCropSelect').value;
+    const priceType = document.getElementById('mapPriceType').value;
+    const priceRange = document.getElementById('mapPriceRange').value;
+    
+    // Reload map with filters
+    console.log('Updating map with filters:', { crop, priceType, priceRange });
+    initMap();
+  }
+

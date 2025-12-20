@@ -1,0 +1,271 @@
+{% extends 'layouts/base-crop.html' %}
+
+{% block title %} মূল্য পূর্বাভাস {% endblock title %}
+
+{% block content %}
+
+    <!-- Header -->
+    <div class="header bg-primary pb-6">
+      <div class="container-fluid">
+        <div class="header-body">
+          <div class="row align-items-center py-4">
+            <div class="col-lg-6 col-7">
+              <h6 class="h2 text-white d-inline-block mb-0 bangla-text">মূল্য পূর্বাভাস (৭ দিন)</h6>
+              <nav aria-label="breadcrumb" class="d-none d-md-inline-block ml-md-4">
+                <ol class="breadcrumb breadcrumb-links breadcrumb-dark">
+                  <li class="breadcrumb-item"><a href="/"><i class="fas fa-home"></i></a></li>
+                  <li class="breadcrumb-item"><a href="/price-dashboard" class="bangla-text">বাজার মূল্য</a></li>
+                  <li class="breadcrumb-item active bangla-text" aria-current="page">পূর্বাভাস</li>
+                </ol>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Page content -->
+    <div class="container-fluid mt--6">
+      
+      <!-- Prediction Filters -->
+      <div class="row mb-4">
+        <div class="col-12">
+          <div class="card shadow">
+            <div class="card-header bg-transparent">
+              <h3 class="mb-0 bangla-text card-title-bangla">পূর্বাভাস সেটিংস</h3>
+            </div>
+            <div class="card-body">
+              <form id="predictionForm">
+                <div class="row">
+                  <div class="col-md-4 mb-3">
+                    <label class="form-control-label bangla-text">ফসল</label>
+                    <select class="form-control" id="cropSelect" name="crop" required>
+                      <option value="">ফসল নির্বাচন করুন</option>
+                      <option value="rice">চাল</option>
+                      <option value="lentil">ডাল</option>
+                      <option value="potato">আলু</option>
+                      <option value="onion">পেঁয়াজ</option>
+                      <option value="wheat">গম</option>
+                      <option value="green_chili">কাঁচা মরিচ</option>
+                    </select>
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label class="form-control-label bangla-text">জেলা</label>
+                    <select class="form-control" id="districtSelect" name="district" required>
+                      <option value="">জেলা নির্বাচন করুন</option>
+                      <option value="dhaka">ঢাকা</option>
+                      <option value="chattogram">চট্টগ্রাম</option>
+                      <option value="rajshahi">রাজশাহী</option>
+                      <option value="khulna">খুলনা</option>
+                      <option value="barishal">বরিশাল</option>
+                      <option value="sylhet">সিলেট</option>
+                      <option value="rangpur">রংপুর</option>
+                      <option value="mymensingh">ময়মনসিংহ</option>
+                    </select>
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label class="form-control-label bangla-text">উপজেলা</label>
+                    <select class="form-control" id="upazilaSelect" name="upazila">
+                      <option value="">সব উপজেলা</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-12">
+                    <button type="submit" class="btn btn-primary btn-bangla">
+                      <i class="ni ni-chart-pie-35 mr-1"></i>পূর্বাভাস দেখুন
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prediction Chart -->
+      <div class="row">
+        <div class="col-xl-8">
+          <div class="card shadow">
+            <div class="card-header bg-transparent">
+              <div class="row align-items-center">
+                <div class="col">
+                  <h6 class="text-uppercase text-muted ls-1 mb-1 bangla-text">মূল্য ট্রেন্ড</h6>
+                  <h5 class="h3 mb-0 bangla-text">গত ৩০ দিন + আগামী ৭ দিন পূর্বাভাস</h5>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <!-- Chart -->
+              <div class="chart">
+                <canvas id="predictionChart" class="chart-canvas"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-4">
+          <!-- Prediction Summary -->
+          <div class="card shadow">
+            <div class="card-header bg-transparent">
+              <h6 class="text-uppercase text-muted ls-1 mb-1 bangla-text">পূর্বাভাস সারাংশ</h6>
+              <h5 class="h3 mb-0 bangla-text">আগামী ৭ দিন</h5>
+            </div>
+            <div class="card-body">
+              <div class="mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="bangla-text">বর্তমান মূল্য:</span>
+                  <strong class="text-primary">৬০ টাকা/কেজি</strong>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="bangla-text">গড় পূর্বাভাস:</span>
+                  <strong class="text-success">৬৩ টাকা/কেজি</strong>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="bangla-text">পরিবর্তন:</span>
+                  <strong class="text-success">+৫% ↑</strong>
+                </div>
+              </div>
+              <hr>
+              <div class="bangla-text">
+                <h6 class="text-uppercase text-muted ls-1 mb-2">ML মডেল তথ্য</h6>
+                <p class="text-sm mb-1"><strong>মডেল:</strong> Linear Regression</p>
+                <p class="text-sm mb-1"><strong>সঠিকতা:</strong> ৮৫%</p>
+                <p class="text-sm mb-1"><strong>ডেটা পয়েন্ট:</strong> ৩০ দিন</p>
+                <p class="text-sm mb-0"><strong>আপডেট:</strong> আজ</p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Farmer Tips -->
+          <div class="card shadow mt-4">
+            <div class="card-header bg-transparent">
+              <h6 class="text-uppercase text-muted ls-1 mb-1 bangla-text">কৃষকের জন্য পরামর্শ</h6>
+            </div>
+            <div class="card-body">
+              <div class="alert alert-success bangla-text" role="alert">
+                <strong>পরামর্শ:</strong> আগামী সপ্তাহে মূল্য বৃদ্ধির সম্ভাবনা রয়েছে। আপনি যদি বিক্রি করতে চান, তাহলে ২-৩ দিন অপেক্ষা করলে ভালো দাম পেতে পারেন।
+              </div>
+              <ul class="list-unstyled bangla-text">
+                <li class="mb-2"><i class="ni ni-check-bold text-success mr-2"></i>মূল্য বৃদ্ধির সম্ভাবনা</li>
+                <li class="mb-2"><i class="ni ni-check-bold text-success mr-2"></i>স্টক রাখার সুপারিশ</li>
+                <li class="mb-0"><i class="ni ni-check-bold text-success mr-2"></i>২-৩ দিন অপেক্ষা করুন</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Historical Data Table -->
+      <div class="row mt-4">
+        <div class="col-12">
+          <div class="card shadow">
+            <div class="card-header border-0">
+              <h3 class="mb-0 bangla-text card-title-bangla">গত ৩০ দিনের মূল্য ইতিহাস</h3>
+            </div>
+            <div class="table-responsive">
+              <table class="table align-items-center table-flush">
+                <thead class="thead-light">
+                  <tr>
+                    <th scope="col" class="bangla-text">তারিখ</th>
+                    <th scope="col" class="bangla-text">সর্বনিম্ন</th>
+                    <th scope="col" class="bangla-text">সর্বোচ্চ</th>
+                    <th scope="col" class="bangla-text">গড়</th>
+                    <th scope="col" class="bangla-text">পরিবর্তন</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="bangla-text">আজ</td>
+                    <td>৫৫</td>
+                    <td>৬৫</td>
+                    <td><strong>৬০</strong></td>
+                    <td><span class="text-success">+২% ↑</span></td>
+                  </tr>
+                  <tr>
+                    <td class="bangla-text">গতকাল</td>
+                    <td>৫৪</td>
+                    <td>৬৪</td>
+                    <td><strong>৫৯</strong></td>
+                    <td><span class="text-success">+১% ↑</span></td>
+                  </tr>
+                  <!-- More rows would be here -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {% include "includes/footer.html" %}
+
+    </div>
+
+{% endblock content %}
+
+{% block javascripts %}
+<script src="{{ url_for('static', filename='assets/vendor/chart.js/dist/Chart.min.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/vendor/chart.js/dist/Chart.extension.js') }}"></script>
+<script>
+  // Prediction Chart
+  var ctx = document.getElementById('predictionChart').getContext('2d');
+  
+  // Sample data - in real implementation, this would come from Flask API
+  var chartData = {
+    labels: ['Day -30', 'Day -25', 'Day -20', 'Day -15', 'Day -10', 'Day -5', 'Today', 'Day +1', 'Day +2', 'Day +3', 'Day +4', 'Day +5', 'Day +6', 'Day +7'],
+    datasets: [{
+      label: 'Actual Price',
+      data: [55, 56, 57, 58, 57, 59, 60, null, null, null, null, null, null, null],
+      borderColor: 'rgb(75, 192, 192)',
+      backgroundColor: 'rgba(75, 192, 192, 0.2)',
+      borderWidth: 2,
+      fill: false
+    }, {
+      label: 'Predicted Price',
+      data: [null, null, null, null, null, null, 60, 61, 62, 63, 62, 63, 64, 63],
+      borderColor: 'rgb(255, 99, 132)',
+      backgroundColor: 'rgba(255, 99, 132, 0.2)',
+      borderWidth: 2,
+      borderDash: [5, 5],
+      fill: false
+    }]
+  };
+
+  var predictionChart = new Chart(ctx, {
+    type: 'line',
+    data: chartData,
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        y: {
+          beginAtZero: false,
+          title: {
+            display: true,
+            text: 'Price (Taka/Kg)'
+          }
+        }
+      },
+      plugins: {
+        legend: {
+          display: true,
+          position: 'top'
+        },
+        title: {
+          display: true,
+          text: 'Price Prediction (30 Days History + 7 Days Forecast)'
+        }
+      }
+    }
+  });
+
+  // Form submission
+  document.getElementById('predictionForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const formData = new FormData(this);
+    // Fetch prediction data via API
+    console.log('Fetching prediction:', Object.fromEntries(formData));
+    // Update chart with new data
+  });
+</script>
+{% endblock javascripts %}
+

@@ -1,0 +1,94 @@
+{% extends 'layouts/base-fullscreen.html' %}
+
+{% block title %} লগইন {% endblock title %}
+
+{% block stylesheets %}
+<style>
+  body {
+    font-family: 'Noto Sans Bengali', 'Open Sans', sans-serif;
+  }
+  .bangla-text {
+    font-family: 'Noto Sans Bengali', sans-serif;
+  }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@300;400;600;700&display=swap" rel="stylesheet">
+{% endblock stylesheets %}
+
+{% block content %}
+
+    <!-- Page content -->
+    <div class="container mt--8 pb-5">
+      <div class="row justify-content-center">
+        <div class="col-lg-5 col-md-7">
+          <div class="card bg-secondary shadow border-0">
+            <div class="card-header bg-transparent pb-5">
+              <div class="text-muted text-center mt-2 mb-3">              
+                <h2 class="bangla-text">লগইন</h2>
+                <br />
+                {% if msg %}
+                  <span class="text-danger bangla-text">{{ msg | safe }}</span>
+                {% else %}
+                <span class="bangla-text">
+                  আপনার তথ্য দিন
+                </span>
+                {% endif %}
+              </div>
+              
+            </div>
+            <div class="card-body px-lg-5 py-lg-5">
+              <form role="form" method="post" action="">
+                {{ form.hidden_tag() }}
+
+                <div class="form-group mb-3">
+                  <div class="input-group input-group-alternative">
+                    <div class="input-group-prepend">
+                      <span class="input-group-text"><i class="ni ni-single-02"></i></span>
+                    </div>
+                    {{ form.username(placeholder="ইউজারনেম বা ফোন নম্বর", class="form-control bangla-text") }}
+                  </div>
+                </div>
+                
+                <div class="form-group">
+                  <div class="input-group input-group-alternative">
+                    <div class="input-group-prepend">
+                      <span class="input-group-text"><i class="ni ni-lock-circle-open"></i></span>
+                    </div>
+                    {{ form.password(placeholder="পাসওয়ার্ড", class="form-control bangla-text", type="password") }}
+                  </div>
+                </div>
+
+                <div class="custom-control custom-control-alternative custom-checkbox">
+                  <input class="custom-control-input" id=" customCheckLogin" type="checkbox">
+                  <label class="custom-control-label" for=" customCheckLogin">
+                    <span class="text-muted bangla-text">আমাকে মনে রাখুন</span>
+                  </label>
+                </div>
+
+                <div class="text-center">
+                  <button type="submit" name="login" class="btn btn-primary my-4 btn-bangla" style="font-family: 'Noto Sans Bengali', sans-serif;">
+                    <i class="ni ni-key-25 mr-1"></i>লগইন করুন
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+          <div class="row mt-3">
+            <div class="col-6">
+              <a href="{{ url_for('authentication_blueprint.register') }}" class="text-light bangla-text">
+                <small><i class="ni ni-circle-08 mr-1"></i>নতুন অ্যাকাউন্ট তৈরি করুন</small>
+              </a>
+            </div>
+            <div class="col-6 text-right">
+              <a href="/forgot-password" class="text-light bangla-text">
+                <small>পাসওয়ার্ড ভুলে গেছেন?</small>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+{% endblock content %}
+

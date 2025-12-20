@@ -1,0 +1,266 @@
+{% extends 'layouts/base-crop.html' %}
+
+{% block title %} বাজার {% endblock title %}
+
+{% block content %}
+
+    <!-- Header -->
+    <div class="header bg-primary pb-6">
+      <div class="container-fluid">
+        <div class="header-body">
+          <div class="row align-items-center py-4">
+            <div class="col-lg-6 col-7">
+              <h6 class="h2 text-white d-inline-block mb-0 bangla-text">ক্রেতা-কৃষক বাজার</h6>
+              <nav aria-label="breadcrumb" class="d-none d-md-inline-block ml-md-4">
+                <ol class="breadcrumb breadcrumb-links breadcrumb-dark">
+                  <li class="breadcrumb-item"><a href="/"><i class="fas fa-home"></i></a></li>
+                  <li class="breadcrumb-item active bangla-text" aria-current="page">বাজার</li>
+                </ol>
+              </nav>
+            </div>
+            <div class="col-lg-6 col-5 text-right">
+              {% if current_user.is_authenticated %}
+                {% if current_user.user_type == 'farmer' %}
+                <a href="/farmer/post-crop" class="btn btn-sm btn-success btn-bangla">
+                  <i class="ni ni-fat-add mr-1"></i>ফসল বিক্রি করুন
+                </a>
+                {% elif current_user.user_type == 'buyer' %}
+                <a href="/buyer/post-demand" class="btn btn-sm btn-info btn-bangla">
+                  <i class="ni ni-fat-add mr-1"></i>চাহিদা পোস্ট করুন
+                </a>
+                {% endif %}
+              {% else %}
+              <a href="/register" class="btn btn-sm btn-primary btn-bangla">
+                <i class="ni ni-circle-08 mr-1"></i>রেজিস্টার করুন
+              </a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Page content -->
+    <div class="container-fluid mt--6">
+      
+      <!-- Tabs -->
+      <div class="row mb-4">
+        <div class="col-12">
+          <div class="card shadow">
+            <div class="card-header bg-transparent">
+              <ul class="nav nav-tabs" role="tablist">
+                <li class="nav-item">
+                  <a class="nav-link active bangla-text" data-toggle="tab" href="#buyer-requests" role="tab">
+                    <i class="ni ni-bag-17 mr-1"></i>ক্রেতার চাহিদা
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link bangla-text" data-toggle="tab" href="#farmer-stock" role="tab">
+                    <i class="ni ni-archive-2 mr-1"></i>কৃষকের ফসল
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <div class="card-body">
+              <div class="tab-content">
+                <!-- Buyer Requests Tab -->
+                <div class="tab-pane fade show active" id="buyer-requests" role="tabpanel">
+                  <!-- Filters -->
+                  <div class="row mb-4">
+                    <div class="col-md-3">
+                      <select class="form-control" id="filterCrop">
+                        <option value="">সব ফসল</option>
+                        <option value="rice">চাল</option>
+                        <option value="lentil">ডাল</option>
+                        <option value="potato">আলু</option>
+                        <option value="onion">পেঁয়াজ</option>
+                        <option value="wheat">গম</option>
+                        <option value="green_chili">কাঁচা মরিচ</option>
+                      </select>
+                    </div>
+                    <div class="col-md-3">
+                      <select class="form-control" id="filterDistrict">
+                        <option value="">সব জেলা</option>
+                        <option value="dhaka">ঢাকা</option>
+                        <option value="chattogram">চট্টগ্রাম</option>
+                        <option value="rajshahi">রাজশাহী</option>
+                        <option value="khulna">খুলনা</option>
+                        <option value="barishal">বরিশাল</option>
+                        <option value="sylhet">সিলেট</option>
+                        <option value="rangpur">রংপুর</option>
+                        <option value="mymensingh">ময়মনসিংহ</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <input type="text" class="form-control" placeholder="খুঁজুন..." id="searchInput">
+                    </div>
+                  </div>
+
+                  <!-- Buyer Requests Grid -->
+                  <div class="row" id="buyerRequestsGrid">
+                    <!-- Sample Buyer Request Cards -->
+                    <div class="col-lg-4 col-md-6 mb-4">
+                      <div class="card shadow border-0 h-100">
+                        <div class="card-header bg-primary text-white">
+                          <h5 class="mb-0 bangla-text">চাল</h5>
+                        </div>
+                        <div class="card-body">
+                          <div class="mb-3">
+                            <p class="text-sm text-muted mb-1 bangla-text">পরিমাণ:</p>
+                            <h4 class="mb-0 bangla-text">৫০০ কেজি</h4>
+                          </div>
+                          <div class="mb-3">
+                            <p class="text-sm text-muted mb-1 bangla-text">প্রত্যাশিত মূল্য:</p>
+                            <h4 class="mb-0 text-primary">৬০ টাকা/কেজি</h4>
+                          </div>
+                          <div class="mb-3">
+                            <p class="text-sm text-muted mb-1 bangla-text">জেলা:</p>
+                            <span class="badge badge-primary bangla-text">ঢাকা</span>
+                          </div>
+                          <div class="mb-3">
+                            <p class="text-sm text-muted mb-1 bangla-text">যোগাযোগ:</p>
+                            <a href="tel:+8801712345678" class="btn btn-sm btn-success btn-block btn-bangla">
+                              <i class="ni ni-mobile-button mr-1"></i>কল করুন
+                            </a>
+                          </div>
+                          <small class="text-muted bangla-text">পোস্ট: ২ দিন আগে</small>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6 mb-4">
+                      <div class="card shadow border-0 h-100">
+                        <div class="card-header bg-success text-white">
+                          <h5 class="mb-0 bangla-text">আলু</h5>
+                        </div>
+                        <div class="card-body">
+                          <div class="mb-3">
+                            <p class="text-sm text-muted mb-1 bangla-text">পরিমাণ:</p>
+                            <h4 class="mb-0 bangla-text">১০০০ কেজি</h4>
+                          </div>
+                          <div class="mb-3">
+                            <p class="text-sm text-muted mb-1 bangla-text">প্রত্যাশিত মূল্য:</p>
+                            <h4 class="mb-0 text-primary">২৮ টাকা/কেজি</h4>
+                          </div>
+                          <div class="mb-3">
+                            <p class="text-sm text-muted mb-1 bangla-text">জেলা:</p>
+                            <span class="badge badge-success bangla-text">রাজশাহী</span>
+                          </div>
+                          <div class="mb-3">
+                            <p class="text-sm text-muted mb-1 bangla-text">যোগাযোগ:</p>
+                            <a href="tel:+8801712345679" class="btn btn-sm btn-success btn-block btn-bangla">
+                              <i class="ni ni-mobile-button mr-1"></i>কল করুন
+                            </a>
+                          </div>
+                          <small class="text-muted bangla-text">পোস্ট: ১ দিন আগে</small>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- More cards would be dynamically loaded -->
+                  </div>
+                </div>
+
+                <!-- Farmer Stock Tab -->
+                <div class="tab-pane fade" id="farmer-stock" role="tabpanel">
+                  <!-- Filters (same as buyer requests) -->
+                  <div class="row mb-4">
+                    <div class="col-md-3">
+                      <select class="form-control" id="filterCropStock">
+                        <option value="">সব ফসল</option>
+                        <option value="rice">চাল</option>
+                        <option value="lentil">ডাল</option>
+                        <option value="potato">আলু</option>
+                        <option value="onion">পেঁয়াজ</option>
+                        <option value="wheat">গম</option>
+                        <option value="green_chili">কাঁচা মরিচ</option>
+                      </select>
+                    </div>
+                    <div class="col-md-3">
+                      <select class="form-control" id="filterDistrictStock">
+                        <option value="">সব জেলা</option>
+                        <option value="dhaka">ঢাকা</option>
+                        <option value="chattogram">চট্টগ্রাম</option>
+                        <option value="rajshahi">রাজশাহী</option>
+                        <option value="khulna">খুলনা</option>
+                        <option value="barishal">বরিশাল</option>
+                        <option value="sylhet">সিলেট</option>
+                        <option value="rangpur">রংপুর</option>
+                        <option value="mymensingh">ময়মনসিংহ</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <input type="text" class="form-control" placeholder="খুঁজুন..." id="searchInputStock">
+                    </div>
+                  </div>
+
+                  <!-- Farmer Stock Grid -->
+                  <div class="row" id="farmerStockGrid">
+                    <!-- Sample Farmer Stock Cards -->
+                    <div class="col-lg-4 col-md-6 mb-4">
+                      <div class="card shadow border-0 h-100">
+                        <div class="card-header bg-warning text-white">
+                          <h5 class="mb-0 bangla-text">পেঁয়াজ</h5>
+                        </div>
+                        <div class="card-body">
+                          <div class="mb-3">
+                            <img src="{{ url_for('static', filename='assets/img/theme/onion.jpg') }}" alt="Onion" class="img-fluid rounded mb-2">
+                          </div>
+                          <div class="mb-3">
+                            <p class="text-sm text-muted mb-1 bangla-text">পরিমাণ:</p>
+                            <h4 class="mb-0 bangla-text">৩০০ কেজি</h4>
+                          </div>
+                          <div class="mb-3">
+                            <p class="text-sm text-muted mb-1 bangla-text">প্রত্যাশিত মূল্য:</p>
+                            <h4 class="mb-0 text-primary">৮৫ টাকা/কেজি</h4>
+                          </div>
+                          <div class="mb-3">
+                            <p class="text-sm text-muted mb-1 bangla-text">অবস্থান:</p>
+                            <span class="badge badge-warning bangla-text">চট্টগ্রাম</span>
+                          </div>
+                          <div class="mb-3">
+                            <a href="tel:+8801712345680" class="btn btn-sm btn-success btn-block btn-bangla">
+                              <i class="ni ni-mobile-button mr-1"></i>কৃষকের সাথে যোগাযোগ
+                            </a>
+                          </div>
+                          <small class="text-muted bangla-text">পোস্ট: ৩ দিন আগে</small>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- More cards would be dynamically loaded -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {% include "includes/footer.html" %}
+
+    </div>
+
+{% endblock content %}
+
+{% block javascripts %}
+<script>
+  // Tab switching
+  $('a[data-toggle="tab"]').on('shown.bs.tab', function (e) {
+    // Load data for active tab
+    const target = $(e.target).attr("href");
+    console.log('Loading data for:', target);
+  });
+
+  // Filter functionality
+  $('#filterCrop, #filterDistrict, #searchInput').on('change keyup', function() {
+    filterBuyerRequests();
+  });
+
+  function filterBuyerRequests() {
+    // Implement filtering logic
+    console.log('Filtering buyer requests...');
+  }
+</script>
+{% endblock javascripts %}
+

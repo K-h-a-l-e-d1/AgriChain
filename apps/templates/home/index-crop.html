@@ -1,0 +1,376 @@
+{% extends 'layouts/base-crop.html' %}
+
+{% block title %} হোম {% endblock title %}
+
+{% block content %}
+
+    <!-- Header -->
+    <div class="header bg-gradient-primary pb-8 pt-5 pt-md-8">
+      <div class="container-fluid">
+        <div class="header-body">
+          <!-- Hero Section -->
+          <div class="row align-items-center py-4">
+            <div class="col-lg-8">
+              <h1 class="display-2 text-white bangla-text font-weight-bold mb-3">
+                কৃষকের ন্যায্য দাম নিশ্চিত করা
+              </h1>
+              <p class="text-white mb-4 bangla-text" style="font-size: 1.2em;">
+                মধ্যস্বত্বভোগী ছাড়াই সরাসরি বাজারের মূল্য দেখুন, ফসল বিক্রি করুন এবং ক্রেতার সাথে যোগাযোগ করুন
+              </p>
+              <div class="mt-4">
+                <a href="/price-dashboard" class="btn btn-lg btn-white mr-3 mb-3 btn-bangla">
+                  <i class="ni ni-chart-bar-32 mr-2"></i>বাজার মূল্য দেখুন
+                </a>
+                <a href="/marketplace" class="btn btn-lg btn-outline-white mb-3 btn-bangla">
+                  <i class="ni ni-shop mr-2"></i>বাজারে যান
+                </a>
+              </div>
+            </div>
+            <div class="col-lg-4 text-center">
+              <img src="{{ url_for('static', filename='assets/img/theme/farmer-illustration.png') }}" alt="Farmer" class="img-fluid" style="max-height: 300px;">
+            </div>
+          </div>
+          
+          <!-- Quick Stats -->
+          <div class="row mt-5">
+            <div class="col-xl-3 col-md-6">
+              <div class="card card-stats mb-4 mb-xl-0">
+                <div class="card-body">
+                  <div class="row">
+                    <div class="col">
+                      <h5 class="card-title text-uppercase text-muted mb-0 bangla-text">সক্রিয় জেলা</h5>
+                      <span class="h2 font-weight-bold mb-0">৮</span>
+                    </div>
+                    <div class="col-auto">
+                      <div class="icon icon-shape bg-gradient-red text-white rounded-circle shadow">
+                        <i class="ni ni-map-big"></i>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="mt-3 mb-0 text-sm">
+                    <span class="text-success mr-2 bangla-text">৬৪ টি জেলায় সম্প্রসারণযোগ্য</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col-xl-3 col-md-6">
+              <div class="card card-stats mb-4 mb-xl-0">
+                <div class="card-body">
+                  <div class="row">
+                    <div class="col">
+                      <h5 class="card-title text-uppercase text-muted mb-0 bangla-text">ফসল</h5>
+                      <span class="h2 font-weight-bold mb-0">৬</span>
+                    </div>
+                    <div class="col-auto">
+                      <div class="icon icon-shape bg-gradient-orange text-white rounded-circle shadow">
+                        <i class="ni ni-archive-2"></i>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="mt-3 mb-0 text-sm">
+                    <span class="text-success mr-2 bangla-text">আরও ফসল যোগ করা হবে</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col-xl-3 col-md-6">
+              <div class="card card-stats mb-4 mb-xl-0">
+                <div class="card-body">
+                  <div class="row">
+                    <div class="col">
+                      <h5 class="card-title text-uppercase text-muted mb-0 bangla-text">নিবন্ধিত কৃষক</h5>
+                      <span class="h2 font-weight-bold mb-0">১,২৩৪</span>
+                    </div>
+                    <div class="col-auto">
+                      <div class="icon icon-shape bg-gradient-green text-white rounded-circle shadow">
+                        <i class="ni ni-single-02"></i>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="mt-3 mb-0 text-sm">
+                    <span class="text-success mr-2"><i class="fa fa-arrow-up"></i> ১২%</span>
+                    <span class="text-nowrap bangla-text">গত মাসে</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col-xl-3 col-md-6">
+              <div class="card card-stats mb-4 mb-xl-0">
+                <div class="card-body">
+                  <div class="row">
+                    <div class="col">
+                      <h5 class="card-title text-uppercase text-muted mb-0 bangla-text">সফল লেনদেন</h5>
+                      <span class="h2 font-weight-bold mb-0">৫৬৭</span>
+                    </div>
+                    <div class="col-auto">
+                      <div class="icon icon-shape bg-gradient-info text-white rounded-circle shadow">
+                        <i class="ni ni-check-bold"></i>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="mt-3 mb-0 text-sm">
+                    <span class="text-success mr-2"><i class="fa fa-arrow-up"></i> ৮%</span>
+                    <span class="text-nowrap bangla-text">গত সপ্তাহে</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Page content -->
+    <div class="container-fluid mt--7">
+      
+      <!-- Mission Section -->
+      <div class="row mb-5">
+        <div class="col-12">
+          <div class="card shadow">
+            <div class="card-header bg-transparent">
+              <h3 class="mb-0 bangla-text card-title-bangla">আমাদের মিশন</h3>
+            </div>
+            <div class="card-body">
+              <div class="row">
+                <div class="col-lg-6">
+                  <h4 class="bangla-text text-primary mb-3">মধ্যস্বত্বভোগীর সমস্যা</h4>
+                  <ul class="list-unstyled bangla-text">
+                    <li class="mb-2"><i class="ni ni-fat-remove text-danger mr-2"></i>কৃষকরা প্রকৃত বাজার মূল্য দেখতে পায় না</li>
+                    <li class="mb-2"><i class="ni ni-fat-remove text-danger mr-2"></i>মধ্যস্বত্বভোগী কম দাম দেয়</li>
+                    <li class="mb-2"><i class="ni ni-fat-remove text-danger mr-2"></i>কৃষকরা ন্যায্য দাম পায় না</li>
+                  </ul>
+                </div>
+                <div class="col-lg-6">
+                  <h4 class="bangla-text text-success mb-3">আমাদের সমাধান</h4>
+                  <ul class="list-unstyled bangla-text">
+                    <li class="mb-2"><i class="ni ni-check-bold text-success mr-2"></i>রিয়েল-টাইম জেলা-ভিত্তিক মূল্য</li>
+                    <li class="mb-2"><i class="ni ni-check-bold text-success mr-2"></i>সরাসরি ক্রেতা-কৃষক সংযোগ</li>
+                    <li class="mb-2"><i class="ni ni-check-bold text-success mr-2"></i>AI-ভিত্তিক মূল্য যাচাইকরণ</li>
+                    <li class="mb-2"><i class="ni ni-check-bold text-success mr-2"></i>৭ দিনের মূল্য পূর্বাভাস</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Actions -->
+      <div class="row mb-5">
+        <div class="col-lg-4 mb-4">
+          <div class="card shadow border-0 h-100">
+            <div class="card-body text-center">
+              <div class="icon icon-shape icon-shape-primary rounded-circle mb-4" style="width: 80px; height: 80px; margin: 0 auto;">
+                <i class="ni ni-chart-bar-32 text-white" style="font-size: 2.5rem; line-height: 80px;"></i>
+              </div>
+              <h3 class="bangla-text card-title-bangla mb-3">বাজার মূল্য দেখুন</h3>
+              <p class="bangla-text text-muted mb-4">
+                আপনার জেলা এবং উপজেলা অনুযায়ী রিয়েল-টাইম ফসলের মূল্য দেখুন। সরকারি এবং স্থানীয় এজেন্টের মূল্য উভয়ই যাচাইকৃত।
+              </p>
+              <a href="/price-dashboard" class="btn btn-primary btn-bangla">
+                মূল্য দেখুন <i class="ni ni-arrow-right ml-2"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 mb-4">
+          <div class="card shadow border-0 h-100">
+            <div class="card-body text-center">
+              <div class="icon icon-shape icon-shape-success rounded-circle mb-4" style="width: 80px; height: 80px; margin: 0 auto;">
+                <i class="ni ni-fat-add text-white" style="font-size: 2.5rem; line-height: 80px;"></i>
+              </div>
+              <h3 class="bangla-text card-title-bangla mb-3">ফসল বিক্রি করুন</h3>
+              <p class="bangla-text text-muted mb-4">
+                আপনার ফসলের তথ্য পোস্ট করুন এবং সরাসরি ক্রেতাদের সাথে যোগাযোগ করুন। মধ্যস্বত্বভোগী ছাড়াই ন্যায্য দাম পান।
+              </p>
+              <a href="/farmer/post-crop" class="btn btn-success btn-bangla">
+                ফসল পোস্ট করুন <i class="ni ni-arrow-right ml-2"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 mb-4">
+          <div class="card shadow border-0 h-100">
+            <div class="card-body text-center">
+              <div class="icon icon-shape icon-shape-info rounded-circle mb-4" style="width: 80px; height: 80px; margin: 0 auto;">
+                <i class="ni ni-shop text-white" style="font-size: 2.5rem; line-height: 80px;"></i>
+              </div>
+              <h3 class="bangla-text card-title-bangla mb-3">ফসল কিনুন</h3>
+              <p class="bangla-text text-muted mb-4">
+                আপনার প্রয়োজনীয় ফসলের চাহিদা পোস্ট করুন এবং সরাসরি কৃষকদের সাথে যোগাযোগ করুন। সৎ দামে ফসল কিনুন।
+              </p>
+              <a href="/buyer/post-demand" class="btn btn-info btn-bangla">
+                চাহিদা পোস্ট করুন <i class="ni ni-arrow-right ml-2"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Crops -->
+      <div class="row">
+        <div class="col-12">
+          <div class="card shadow">
+            <div class="card-header bg-transparent">
+              <h3 class="mb-0 bangla-text card-title-bangla">জনপ্রিয় ফসল</h3>
+            </div>
+            <div class="card-body">
+              <div class="row">
+                {% set crops = [
+                  {'name': 'চাল', 'name_en': 'rice', 'icon': 'ni ni-archive-2', 'color': 'primary'},
+                  {'name': 'ডাল', 'name_en': 'lentil', 'icon': 'ni ni-archive-2', 'color': 'warning'},
+                  {'name': 'আলু', 'name_en': 'potato', 'icon': 'ni ni-archive-2', 'color': 'success'},
+                  {'name': 'পেঁয়াজ', 'name_en': 'onion', 'icon': 'ni ni-archive-2', 'color': 'info'},
+                  {'name': 'গম', 'name_en': 'wheat', 'icon': 'ni ni-archive-2', 'color': 'danger'},
+                  {'name': 'কাঁচা মরিচ', 'name_en': 'green_chili', 'icon': 'ni ni-archive-2', 'color': 'default'}
+                ] %}
+                {% for crop in crops %}
+                <div class="col-lg-2 col-md-4 col-6 mb-3">
+                  <a href="/crop-info/{{ crop.name_en }}" class="text-decoration-none">
+                    <div class="card border-0 shadow-sm text-center h-100">
+                      <div class="card-body">
+                        <div class="icon icon-shape icon-shape-{{ crop.color }} rounded-circle mb-2 mx-auto" style="width: 60px; height: 60px;">
+                          <i class="{{ crop.icon }} text-white" style="font-size: 1.5rem; line-height: 60px;"></i>
+                        </div>
+                        <h6 class="bangla-text mb-0">{{ crop.name }}</h6>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Future Upgradation Section -->
+      <div class="row mb-5">
+        <div class="col-12">
+          <div class="card shadow border-0 bg-gradient-default">
+            <div class="card-header bg-transparent border-0">
+              <h3 class="mb-0 bangla-text card-title-bangla text-white font-weight-bold">ভবিষ্যত উন্নয়ন</h3>
+              <p class="text-white-50 bangla-text mb-0">আসন্ন বৈশিষ্ট্যসমূহ যা খুব শীঘ্রই যোগ করা হবে</p>
+            </div>
+            <div class="card-body">
+              <div class="row">
+                <div class="col-lg-3 col-md-4 col-6 mb-4">
+                  <div class="card border-0 bg-white bg-opacity-10 text-center h-100 hover-card" style="transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div class="card-body">
+                      <div class="icon icon-shape icon-shape-warning rounded-circle mb-3 mx-auto" style="width: 70px; height: 70px;">
+                        <i class="ni ni-mobile-button text-white" style="font-size: 2rem; line-height: 70px;"></i>
+                      </div>
+                      <h6 class="text-white bangla-text mb-2 font-weight-bold">SMS মূল্য বিজ্ঞপ্তি</h6>
+                      <p class="text-white-50 bangla-text text-sm mb-0">প্রতিদিনের মূল্য আপডেট SMS এর মাধ্যমে</p>
+                      <small class="text-white-50 d-block mt-2">SMS Price Alerts</small>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-6 mb-4">
+                  <div class="card border-0 bg-white bg-opacity-10 text-center h-100 hover-card" style="transition: transform 0.2s;">
+                    <div class="card-body">
+                      <div class="icon icon-shape icon-shape-info rounded-circle mb-3 mx-auto" style="width: 70px; height: 70px;">
+                        <i class="ni ni-single-02 text-white" style="font-size: 2rem; line-height: 70px;"></i>
+                      </div>
+                      <h6 class="text-white bangla-text mb-2 font-weight-bold">AI চ্যাটবট</h6>
+                      <p class="text-white-50 bangla-text text-sm mb-0">কৃষি পরামর্শের জন্য বাংলা ভাষায় AI চ্যাটবট</p>
+                      <small class="text-white-50 d-block mt-2">AI Chatbot for Farming Advice</small>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-6 mb-4">
+                  <div class="card border-0 bg-white bg-opacity-10 text-center h-100 hover-card" style="transition: transform 0.2s;">
+                    <div class="card-body">
+                      <div class="icon icon-shape icon-shape-success rounded-circle mb-3 mx-auto" style="width: 70px; height: 70px;">
+                        <i class="ni ni-map-big text-white" style="font-size: 2rem; line-height: 70px;"></i>
+                      </div>
+                      <h6 class="text-white bangla-text mb-2 font-weight-bold">GPS ভিত্তিক মূল্য মানচিত্র</h6>
+                      <p class="text-white-50 bangla-text text-sm mb-0">GPS ব্যবহার করে আপনার অবস্থান অনুযায়ী নিকটবর্তী মূল্য</p>
+                      <small class="text-white-50 d-block mt-2">GPS-Based Local Price Mapping</small>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-6 mb-4">
+                  <div class="card border-0 bg-white bg-opacity-10 text-center h-100 hover-card" style="transition: transform 0.2s;">
+                    <div class="card-body">
+                      <div class="icon icon-shape icon-shape-default rounded-circle mb-3 mx-auto" style="width: 70px; height: 70px;">
+                        <i class="ni ni-world text-white" style="font-size: 2rem; line-height: 70px;"></i>
+                      </div>
+                      <h6 class="text-white bangla-text mb-2 font-weight-bold">সমস্ত ৬৪ জেলা</h6>
+                      <p class="text-white-50 bangla-text text-sm mb-0">সমগ্র বাংলাদেশে সম্পূর্ণ কভারেজ</p>
+                      <small class="text-white-50 d-block mt-2">Full 64 District Coverage</small>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-6 mb-4">
+                  <div class="card border-0 bg-white bg-opacity-10 text-center h-100 hover-card" style="transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div class="card-body">
+                      <div class="icon icon-shape icon-shape-primary rounded-circle mb-3 mx-auto" style="width: 70px; height: 70px;">
+                        <i class="ni ni-settings text-white" style="font-size: 2rem; line-height: 70px;"></i>
+                      </div>
+                      <h6 class="text-white bangla-text mb-2 font-weight-bold">IoT স্মার্ট ফার্মিং</h6>
+                      <p class="text-white-50 bangla-text text-sm mb-0">সেন্সর ভিত্তিক ফসল পর্যবেক্ষণ</p>
+                      <small class="text-white-50 d-block mt-2">IoT Smart Farming</small>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-6 mb-4">
+                  <div class="card border-0 bg-white bg-opacity-10 text-center h-100 hover-card" style="transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div class="card-body">
+                      <div class="icon icon-shape icon-shape-danger rounded-circle mb-3 mx-auto" style="width: 70px; height: 70px;">
+                        <i class="ni ni-badge text-white" style="font-size: 2rem; line-height: 70px;"></i>
+                      </div>
+                      <h6 class="text-white bangla-text mb-2 font-weight-bold">AI রোগ সনাক্তকরণ</h6>
+                      <p class="text-white-50 bangla-text text-sm mb-0">ফসলের পাতা থেকে রোগ শনাক্ত</p>
+                      <small class="text-white-50 d-block mt-2">AI Crop Disease Detection</small>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-6 mb-4">
+                  <div class="card border-0 bg-white bg-opacity-10 text-center h-100 hover-card" style="transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div class="card-body">
+                      <div class="icon icon-shape icon-shape-warning rounded-circle mb-3 mx-auto" style="width: 70px; height: 70px;">
+                        <i class="ni ni-chart-bar-32 text-white" style="font-size: 2rem; line-height: 70px;"></i>
+                      </div>
+                      <h6 class="text-white bangla-text mb-2 font-weight-bold">উন্নত ML পূর্বাভাস</h6>
+                      <p class="text-white-50 bangla-text text-sm mb-0">আরও নির্ভুল মূল্য পূর্বাভাস</p>
+                      <small class="text-white-50 d-block mt-2">Advanced ML Prediction</small>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-6 mb-4">
+                  <div class="card border-0 bg-white bg-opacity-10 text-center h-100 hover-card" style="transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div class="card-body">
+                      <div class="icon icon-shape icon-shape-info rounded-circle mb-3 mx-auto" style="width: 70px; height: 70px;">
+                        <i class="ni ni-lock-circle-open text-white" style="font-size: 2rem; line-height: 70px;"></i>
+                      </div>
+                      <h6 class="text-white bangla-text mb-2 font-weight-bold">ব্লকচেইন লেনদেন</h6>
+                      <p class="text-white-50 bangla-text text-sm mb-0">সুরক্ষিত এবং স্বচ্ছ লেনদেন রেকর্ড</p>
+                      <small class="text-white-50 d-block mt-2">Blockchain Trading</small>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-6 mb-4">
+                  <div class="card border-0 bg-white bg-opacity-10 text-center h-100 hover-card" style="transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div class="card-body">
+                      <div class="icon icon-shape icon-shape-success rounded-circle mb-3 mx-auto" style="width: 70px; height: 70px;">
+                        <i class="ni ni-app text-white" style="font-size: 2rem; line-height: 70px;"></i>
+                      </div>
+                      <h6 class="text-white bangla-text mb-2 font-weight-bold">মোবাইল অ্যাপ</h6>
+                      <p class="text-white-50 bangla-text text-sm mb-0">অফলাইন সাপোর্ট সহ মোবাইল অ্যাপ</p>
+                      <small class="text-white-50 d-block mt-2">Mobile App (Offline + Push)</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {% include "includes/footer.html" %}
+
+    </div>
+
+{% endblock content %}
+

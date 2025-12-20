@@ -1,0 +1,183 @@
+{% extends 'layouts/base-crop.html' %}
+
+{% block title %} ক্রেতা ড্যাশবোর্ড {% endblock title %}
+
+{% block content %}
+
+    <!-- Header -->
+    <div class="header bg-primary pb-6">
+      <div class="container-fluid">
+        <div class="header-body">
+          <div class="row align-items-center py-4">
+            <div class="col-lg-6 col-7">
+              <h6 class="h2 text-white d-inline-block mb-0 bangla-text">ক্রেতা ড্যাশবোর্ড</h6>
+            </div>
+            <div class="col-lg-6 col-5 text-right">
+              <a href="/buyer/post-demand" class="btn btn-sm btn-success btn-bangla">
+                <i class="ni ni-fat-add mr-1"></i>চাহিদা পোস্ট করুন
+              </a>
+            </div>
+          </div>
+          <!-- Stats -->
+          <div class="row">
+            <div class="col-xl-3 col-md-6">
+              <div class="card card-stats">
+                <div class="card-body">
+                  <div class="row">
+                    <div class="col">
+                      <h5 class="card-title text-uppercase text-muted mb-0 bangla-text">আমার চাহিদা</h5>
+                      <span class="h2 font-weight-bold mb-0">৪</span>
+                    </div>
+                    <div class="col-auto">
+                      <div class="icon icon-shape bg-gradient-red text-white rounded-circle shadow">
+                        <i class="ni ni-bag-17"></i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-xl-3 col-md-6">
+              <div class="card card-stats">
+                <div class="card-body">
+                  <div class="row">
+                    <div class="col">
+                      <h5 class="card-title text-uppercase text-muted mb-0 bangla-text">ম্যাচ</h5>
+                      <span class="h2 font-weight-bold mb-0">৭</span>
+                    </div>
+                    <div class="col-auto">
+                      <div class="icon icon-shape bg-gradient-orange text-white rounded-circle shadow">
+                        <i class="ni ni-like-2"></i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-xl-3 col-md-6">
+              <div class="card card-stats">
+                <div class="card-body">
+                  <div class="row">
+                    <div class="col">
+                      <h5 class="card-title text-uppercase text-muted mb-0 bangla-text">যোগাযোগ</h5>
+                      <span class="h2 font-weight-bold mb-0">১৫</span>
+                    </div>
+                    <div class="col-auto">
+                      <div class="icon icon-shape bg-gradient-green text-white rounded-circle shadow">
+                        <i class="ni ni-mobile-button"></i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-xl-3 col-md-6">
+              <div class="card card-stats">
+                <div class="card-body">
+                  <div class="row">
+                    <div class="col">
+                      <h5 class="card-title text-uppercase text-muted mb-0 bangla-text">সফল ক্রয়</h5>
+                      <span class="h2 font-weight-bold mb-0">১০</span>
+                    </div>
+                    <div class="col-auto">
+                      <div class="icon icon-shape bg-gradient-info text-white rounded-circle shadow">
+                        <i class="ni ni-check-bold"></i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Page content -->
+    <div class="container-fluid mt--6">
+      
+      <!-- My Demands -->
+      <div class="row mb-4">
+        <div class="col-12">
+          <div class="card shadow">
+            <div class="card-header border-0">
+              <div class="row align-items-center">
+                <div class="col">
+                  <h3 class="mb-0 bangla-text card-title-bangla">আমার চাহিদা</h3>
+                </div>
+                <div class="col text-right">
+                  <a href="/buyer/post-demand" class="btn btn-sm btn-primary btn-bangla">
+                    <i class="ni ni-fat-add mr-1"></i>নতুন চাহিদা
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table align-items-center table-flush">
+                <thead class="thead-light">
+                  <tr>
+                    <th scope="col" class="bangla-text">ফসল</th>
+                    <th scope="col" class="bangla-text">পরিমাণ</th>
+                    <th scope="col" class="bangla-text">প্রত্যাশিত মূল্য</th>
+                    <th scope="col" class="bangla-text">জেলা</th>
+                    <th scope="col" class="bangla-text">ম্যাচ</th>
+                    <th scope="col" class="bangla-text">স্ট্যাটাস</th>
+                    <th scope="col"></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="bangla-text">চাল</td>
+                    <td class="bangla-text">৫০০ কেজি</td>
+                    <td>৬০ টাকা/কেজি</td>
+                    <td class="bangla-text">ঢাকা</td>
+                    <td><span class="badge badge-primary">২</span></td>
+                    <td><span class="badge badge-success bangla-text">সক্রিয়</span></td>
+                    <td>
+                      <a href="#" class="btn btn-sm btn-primary btn-bangla">বিস্তারিত</a>
+                    </td>
+                  </tr>
+                  <!-- More demands -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Matching Farmers -->
+      <div class="row mb-4">
+        <div class="col-12">
+          <div class="card shadow">
+            <div class="card-header border-0">
+              <h3 class="mb-0 bangla-text card-title-bangla">ম্যাচিং কৃষক</h3>
+            </div>
+            <div class="card-body">
+              <div class="row">
+                <div class="col-lg-4 mb-3">
+                  <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                      <h5 class="bangla-text">চাল - ৫০০ কেজি</h5>
+                      <p class="text-sm text-muted mb-2 bangla-text">কৃষক: জনাব রহমান</p>
+                      <p class="text-sm text-muted mb-2 bangla-text">মূল্য: ৬০ টাকা/কেজি</p>
+                      <p class="text-sm text-muted mb-2 bangla-text">পরিমাণ: ৫০০ কেজি</p>
+                      <p class="text-sm text-muted mb-3 bangla-text">জেলা: ঢাকা</p>
+                      <a href="tel:+8801712345679" class="btn btn-sm btn-success btn-block btn-bangla">
+                        <i class="ni ni-mobile-button mr-1"></i>যোগাযোগ করুন
+                      </a>
+                    </div>
+                  </div>
+                </div>
+                <!-- More matches -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {% include "includes/footer.html" %}
+
+    </div>
+
+{% endblock content %}
+

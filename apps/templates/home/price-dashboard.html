@@ -1,0 +1,327 @@
+{% extends 'layouts/base-crop.html' %}
+
+{% block title %} বাজার মূল্য ড্যাশবোর্ড {% endblock title %}
+
+{% block content %}
+
+    <!-- Header -->
+    <div class="header bg-primary pb-6">
+      <div class="container-fluid">
+        <div class="header-body">
+          <div class="row align-items-center py-4">
+            <div class="col-lg-6 col-7">
+              <h6 class="h2 text-white d-inline-block mb-0 bangla-text">বাজার মূল্য ড্যাশবোর্ড</h6>
+              <nav aria-label="breadcrumb" class="d-none d-md-inline-block ml-md-4">
+                <ol class="breadcrumb breadcrumb-links breadcrumb-dark">
+                  <li class="breadcrumb-item"><a href="/"><i class="fas fa-home"></i></a></li>
+                  <li class="breadcrumb-item active bangla-text" aria-current="page">বাজার মূল্য</li>
+                </ol>
+              </nav>
+            </div>
+            <div class="col-lg-6 col-5 text-right">
+              <a href="/price-prediction" class="btn btn-sm btn-primary btn-bangla">
+                <i class="ni ni-chart-pie-35 mr-1"></i>পূর্বাভাস দেখুন
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Page content -->
+    <div class="container-fluid mt--6">
+      
+      <!-- Filters -->
+      <div class="row mb-4">
+        <div class="col-12">
+          <div class="card shadow">
+            <div class="card-header bg-transparent">
+              <h3 class="mb-0 bangla-text card-title-bangla">ফিল্টার</h3>
+            </div>
+            <div class="card-body">
+              <form id="priceFilterForm">
+                <div class="row">
+                  <div class="col-md-3 mb-3">
+                    <label class="form-control-label bangla-text">বিভাগ</label>
+                    <select class="form-control" id="divisionSelect" name="division">
+                      <option value="">সব বিভাগ</option>
+                      <option value="dhaka">ঢাকা</option>
+                      <option value="chattogram">চট্টগ্রাম</option>
+                      <option value="rajshahi">রাজশাহী</option>
+                      <option value="khulna">খুলনা</option>
+                      <option value="barishal">বরিশাল</option>
+                      <option value="sylhet">সিলেট</option>
+                      <option value="rangpur">রংপুর</option>
+                      <option value="mymensingh">ময়মনসিংহ</option>
+                    </select>
+                  </div>
+                  <div class="col-md-3 mb-3">
+                    <label class="form-control-label bangla-text">জেলা</label>
+                    <select class="form-control" id="districtSelect" name="district">
+                      <option value="">সব জেলা</option>
+                      <!-- Will be populated dynamically -->
+                    </select>
+                  </div>
+                  <div class="col-md-3 mb-3">
+                    <label class="form-control-label bangla-text">উপজেলা</label>
+                    <select class="form-control" id="upazilaSelect" name="upazila">
+                      <option value="">সব উপজেলা</option>
+                      <!-- Will be populated dynamically -->
+                    </select>
+                  </div>
+                  <div class="col-md-3 mb-3">
+                    <label class="form-control-label bangla-text">ফসল</label>
+                    <select class="form-control" id="cropSelect" name="crop">
+                      <option value="">সব ফসল</option>
+                      <option value="rice">চাল</option>
+                      <option value="lentil">ডাল</option>
+                      <option value="potato">আলু</option>
+                      <option value="onion">পেঁয়াজ</option>
+                      <option value="wheat">গম</option>
+                      <option value="green_chili">কাঁচা মরিচ</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-12">
+                    <button type="submit" class="btn btn-primary btn-bangla">
+                      <i class="ni ni-zoom-split-in mr-1"></i>খুঁজুন
+                    </button>
+                    <button type="reset" class="btn btn-outline-secondary btn-bangla ml-2">
+                      <i class="ni ni-button-power mr-1"></i>রিসেট
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Price Table -->
+      <div class="row">
+        <div class="col-12">
+          <div class="card shadow">
+            <div class="card-header border-0">
+              <div class="row align-items-center">
+                <div class="col">
+                  <h3 class="mb-0 bangla-text card-title-bangla">মূল্য তালিকা</h3>
+                </div>
+                <div class="col text-right">
+                  <span class="badge badge-success mr-2 bangla-text">✓ যাচাইকৃত</span>
+                  <span class="badge badge-warning mr-2 bangla-text">⚠ পর্যালোচনাধীন</span>
+                </div>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table align-items-center table-flush" id="priceTable">
+                <thead class="thead-light">
+                  <tr>
+                    <th scope="col" class="bangla-text">ফসল</th>
+                    <th scope="col" class="bangla-text">জেলা</th>
+                    <th scope="col" class="bangla-text">উপজেলা</th>
+                    <th scope="col" class="bangla-text">সর্বনিম্ন (টাকা/কেজি)</th>
+                    <th scope="col" class="bangla-text">সর্বোচ্চ (টাকা/কেজি)</th>
+                    <th scope="col" class="bangla-text">গড় (টাকা/কেজি)</th>
+                    <th scope="col" class="bangla-text">ট্রেন্ড</th>
+                    <th scope="col" class="bangla-text">উৎস</th>
+                    <th scope="col" class="bangla-text">স্ট্যাটাস</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Sample Data -->
+                  <tr>
+                    <td class="bangla-text">চাল</td>
+                    <td class="bangla-text">ঢাকা</td>
+                    <td class="bangla-text">ধানমন্ডি</td>
+                    <td>৫৫</td>
+                    <td>৬৫</td>
+                    <td><strong>৬০</strong></td>
+                    <td>
+                      <span class="text-success"><i class="fas fa-arrow-up"></i> ↑</span>
+                      <small class="text-muted bangla-text">+৩%</small>
+                    </td>
+                    <td>
+                      <span class="badge badge-primary bangla-text">সরকারি</span>
+                    </td>
+                    <td>
+                      <span class="badge badge-success bangla-text">✓ যাচাইকৃত</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="bangla-text">চাল</td>
+                    <td class="bangla-text">ঢাকা</td>
+                    <td class="bangla-text">ধানমন্ডি</td>
+                    <td>৫৮</td>
+                    <td>৬৮</td>
+                    <td><strong>৬৩</strong></td>
+                    <td>
+                      <span class="text-success"><i class="fas fa-arrow-up"></i> ↑</span>
+                      <small class="text-muted bangla-text">+২%</small>
+                    </td>
+                    <td>
+                      <span class="badge badge-info bangla-text">এজেন্ট</span>
+                    </td>
+                    <td>
+                      <span class="badge badge-success bangla-text">✓ যাচাইকৃত</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="bangla-text">আলু</td>
+                    <td class="bangla-text">রাজশাহী</td>
+                    <td class="bangla-text">পবা</td>
+                    <td>২৫</td>
+                    <td>৩০</td>
+                    <td><strong>২৭.৫</strong></td>
+                    <td>
+                      <span class="text-danger"><i class="fas fa-arrow-down"></i> ↓</span>
+                      <small class="text-muted bangla-text">-৫%</small>
+                    </td>
+                    <td>
+                      <span class="badge badge-info bangla-text">এজেন্ট</span>
+                    </td>
+                    <td>
+                      <span class="badge badge-warning bangla-text">⚠ পর্যালোচনাধীন</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="bangla-text">পেঁয়াজ</td>
+                    <td class="bangla-text">চট্টগ্রাম</td>
+                    <td class="bangla-text">হাটহাজারী</td>
+                    <td>৮০</td>
+                    <td>৯৫</td>
+                    <td><strong>৮৭.৫</strong></td>
+                    <td>
+                      <span class="text-warning"><i class="fas fa-arrow-right"></i> ↔</span>
+                      <small class="text-muted bangla-text">০%</small>
+                    </td>
+                    <td>
+                      <span class="badge badge-primary bangla-text">সরকারি</span>
+                    </td>
+                    <td>
+                      <span class="badge badge-success bangla-text">✓ যাচাইকৃত</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card-footer py-4">
+              <nav aria-label="...">
+                <ul class="pagination justify-content-end mb-0">
+                  <li class="page-item disabled">
+                    <a class="page-link" href="#" tabindex="-1">
+                      <i class="fas fa-angle-left"></i>
+                    </a>
+                  </li>
+                  <li class="page-item active">
+                    <a class="page-link" href="#">১</a>
+                  </li>
+                  <li class="page-item">
+                    <a class="page-link" href="#">২</a>
+                  </li>
+                  <li class="page-item">
+                    <a class="page-link" href="#">৩</a>
+                  </li>
+                  <li class="page-item">
+                    <a class="page-link" href="#">
+                      <i class="fas fa-angle-right"></i>
+                    </a>
+                  </li>
+                </ul>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Info Cards -->
+      <div class="row mt-4">
+        <div class="col-lg-4">
+          <div class="card shadow border-0">
+            <div class="card-body">
+              <div class="row align-items-center">
+                <div class="col">
+                  <h6 class="text-uppercase text-muted ls-1 mb-1 bangla-text">সরকারি মূল্য</h6>
+                  <span class="h2 font-weight-bold mb-0 bangla-text">সরকারি ওয়েবসাইট থেকে</span>
+                </div>
+                <div class="col-auto">
+                  <div class="icon icon-shape bg-gradient-primary text-white rounded-circle shadow">
+                    <i class="ni ni-building"></i>
+                  </div>
+                </div>
+              </div>
+              <p class="mt-3 mb-0 text-sm bangla-text">
+                <span class="text-muted">সরকারি মূল্য গড় মূল্যের উপর ভিত্তি করে নির্ধারিত হয়</span>
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card shadow border-0">
+            <div class="card-body">
+              <div class="row align-items-center">
+                <div class="col">
+                  <h6 class="text-uppercase text-muted ls-1 mb-1 bangla-text">এজেন্ট মূল্য</h6>
+                  <span class="h2 font-weight-bold mb-0 bangla-text">স্থানীয় এজেন্ট</span>
+                </div>
+                <div class="col-auto">
+                  <div class="icon icon-shape bg-gradient-info text-white rounded-circle shadow">
+                    <i class="ni ni-badge"></i>
+                  </div>
+                </div>
+              </div>
+              <p class="mt-3 mb-0 text-sm bangla-text">
+                <span class="text-muted">স্থানীয় বাজারের প্রকৃত মূল্য যা এজেন্টরা জমা দেয়</span>
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card shadow border-0">
+            <div class="card-body">
+              <div class="row align-items-center">
+                <div class="col">
+                  <h6 class="text-uppercase text-muted ls-1 mb-1 bangla-text">AI যাচাইকরণ</h6>
+                  <span class="h2 font-weight-bold mb-0 bangla-text">স্বয়ংক্রিয়</span>
+                </div>
+                <div class="col-auto">
+                  <div class="icon icon-shape bg-gradient-success text-white rounded-circle shadow">
+                    <i class="ni ni-settings"></i>
+                  </div>
+                </div>
+              </div>
+              <p class="mt-3 mb-0 text-sm bangla-text">
+                <span class="text-muted">AI সিস্টেম স্বয়ংক্রিয়ভাবে সন্দেহজনক মূল্য চিহ্নিত করে</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {% include "includes/footer.html" %}
+
+    </div>
+
+{% endblock content %}
+
+{% block javascripts %}
+<script>
+  // Filter form submission
+  document.getElementById('priceFilterForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    // Fetch filtered data via API
+    const formData = new FormData(this);
+    // Implement API call here
+    console.log('Filtering prices:', Object.fromEntries(formData));
+  });
+
+  // District selection based on division
+  document.getElementById('divisionSelect').addEventListener('change', function() {
+    const division = this.value;
+    const districtSelect = document.getElementById('districtSelect');
+    // Populate districts based on division
+    // This would be an API call in real implementation
+  });
+</script>
+{% endblock javascripts %}
+

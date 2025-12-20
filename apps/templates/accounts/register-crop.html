@@ -1,0 +1,170 @@
+{% extends 'layouts/base-fullscreen.html' %}
+
+{% block title %} রেজিস্টার {% endblock title %}
+
+{% block stylesheets %}
+<style>
+  body {
+    font-family: 'Noto Sans Bengali', 'Open Sans', sans-serif;
+  }
+  .bangla-text {
+    font-family: 'Noto Sans Bengali', sans-serif;
+  }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@300;400;600;700&display=swap" rel="stylesheet">
+{% endblock stylesheets %}
+
+{% block content %}
+
+    <!-- Page content -->
+    <div class="container mt--8 pb-5">
+      <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+          <div class="card bg-secondary shadow border-0">
+            <div class="card-header bg-transparent pb-5">
+              <div class="text-muted text-center mt-2 mb-3">              
+                <h2 class="bangla-text">নতুন অ্যাকাউন্ট তৈরি করুন</h2>
+                <br />
+                {% if msg %}
+                  <span class="text-danger bangla-text">{{ msg | safe }}</span>
+                {% else %}
+                <span class="bangla-text">
+                  আপনার তথ্য দিন
+                </span>
+                {% endif %}
+              </div>
+              
+            </div>
+            <div class="card-body px-lg-5 py-lg-5">
+              <form role="form" method="post" action="">
+                {{ form.hidden_tag() }}
+
+                <!-- User Type Selection -->
+                <div class="form-group mb-3">
+                  <label class="form-control-label bangla-text">আমি একজন *</label>
+                  <div class="row">
+                    <div class="col-md-3 mb-2">
+                      <div class="custom-control custom-radio">
+                        <input type="radio" id="user_type_farmer" name="user_type" value="farmer" class="custom-control-input" checked>
+                        <label class="custom-control-label bangla-text" for="user_type_farmer">কৃষক</label>
+                      </div>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                      <div class="custom-control custom-radio">
+                        <input type="radio" id="user_type_agent" name="user_type" value="agent" class="custom-control-input">
+                        <label class="custom-control-label bangla-text" for="user_type_agent">এজেন্ট</label>
+                      </div>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                      <div class="custom-control custom-radio">
+                        <input type="radio" id="user_type_buyer" name="user_type" value="buyer" class="custom-control-input">
+                        <label class="custom-control-label bangla-text" for="user_type_buyer">ক্রেতা</label>
+                      </div>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                      <div class="custom-control custom-radio">
+                        <input type="radio" id="user_type_admin" name="user_type" value="admin" class="custom-control-input">
+                        <label class="custom-control-label bangla-text" for="user_type_admin">অ্যাডমিন</label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group mb-3">
+                  <div class="input-group input-group-alternative">
+                    <div class="input-group-prepend">
+                      <span class="input-group-text"><i class="ni ni-single-02"></i></span>
+                    </div>
+                    {{ form.username(placeholder="নাম", class="form-control bangla-text") }}
+                  </div>
+                </div>
+
+                <div class="form-group mb-3">
+                  <div class="input-group input-group-alternative">
+                    <div class="input-group-prepend">
+                      <span class="input-group-text"><i class="ni ni-mobile-button"></i></span>
+                    </div>
+                    <input type="tel" name="phone" class="form-control bangla-text" placeholder="ফোন নম্বর" required>
+                  </div>
+                </div>
+
+                <div class="form-group mb-3">
+                  <div class="input-group input-group-alternative">
+                    <div class="input-group-prepend">
+                      <span class="input-group-text"><i class="ni ni-email-83"></i></span>
+                    </div>
+                    <input type="email" name="email" class="form-control bangla-text" placeholder="ইমেইল (ঐচ্ছিক)">
+                  </div>
+                </div>
+
+                <div class="form-group mb-3">
+                  <div class="input-group input-group-alternative">
+                    <div class="input-group-prepend">
+                      <span class="input-group-text"><i class="ni ni-map-big"></i></span>
+                    </div>
+                    <select name="district" class="form-control bangla-text" required>
+                      <option value="">জেলা নির্বাচন করুন *</option>
+                      <option value="dhaka">ঢাকা</option>
+                      <option value="chattogram">চট্টগ্রাম</option>
+                      <option value="rajshahi">রাজশাহী</option>
+                      <option value="khulna">খুলনা</option>
+                      <option value="barishal">বরিশাল</option>
+                      <option value="sylhet">সিলেট</option>
+                      <option value="rangpur">রংপুর</option>
+                      <option value="mymensingh">ময়মনসিংহ</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group mb-3">
+                  <div class="input-group input-group-alternative">
+                    <div class="input-group-prepend">
+                      <span class="input-group-text"><i class="ni ni-lock-circle-open"></i></span>
+                    </div>
+                    {{ form.password(placeholder="পাসওয়ার্ড", class="form-control bangla-text", type="password") }}
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <div class="input-group input-group-alternative">
+                    <div class="input-group-prepend">
+                      <span class="input-group-text"><i class="ni ni-lock-circle-open"></i></span>
+                    </div>
+                    <input type="password" name="password_confirm" class="form-control bangla-text" placeholder="পাসওয়ার্ড নিশ্চিত করুন" required>
+                  </div>
+                </div>
+
+                <div class="text-muted font-italic bangla-text">
+                  <small>পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে</small>
+                </div>
+
+                <div class="custom-control custom-control-alternative custom-checkbox mb-3">
+                  <input class="custom-control-input" id="customCheckRegister" type="checkbox" required>
+                  <label class="custom-control-label" for="customCheckRegister">
+                    <span class="text-muted bangla-text">আমি <a href="/terms" class="text-primary">শর্তাবলী</a> এবং <a href="/privacy" class="text-primary">গোপনীয়তা নীতি</a> মেনে চলতে সম্মত</span>
+                  </label>
+                </div>
+
+                <div class="text-center">
+                  <button type="submit" name="register" class="btn btn-primary my-4 btn-bangla" style="font-family: 'Noto Sans Bengali', sans-serif;">
+                    <i class="ni ni-circle-08 mr-1"></i>রেজিস্টার করুন
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+          <div class="row mt-3">
+            <div class="col-12 text-center">
+              <a href="{{ url_for('authentication_blueprint.login') }}" class="text-light bangla-text">
+                <small><i class="ni ni-key-25 mr-1"></i>ইতিমধ্যে অ্যাকাউন্ট আছে? লগইন করুন</small>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+{% endblock content %}
+
