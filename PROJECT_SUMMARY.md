@@ -2,7 +2,7 @@
 
 ## 🎯 Project Overview
 
-This is a comprehensive agricultural marketplace platform built with **Argon Dashboard design** for Bangladesh farmers. The system helps farmers get fair prices by eliminating middlemen and providing real-time, district-wise crop price information.
+This is a comprehensive agricultural marketplace platform built with the **dashboard UI design system** for Bangladesh farmers. The system helps farmers get fair prices by eliminating middlemen and providing real-time, district-wise crop price information.
 
 ## 📋 Features Implemented
 
@@ -101,7 +101,7 @@ apps/templates/
 
 ## 🎨 Design Features
 
-- **Argon Dashboard Design System**
+- **Dashboard UI Design System**
   - Modern, clean interface
   - Responsive cards and tables
   - Chart.js integration
@@ -121,7 +121,7 @@ apps/templates/
 
 ## 🔧 Technical Stack
 
-- **Frontend**: HTML, CSS (Argon), JavaScript, Chart.js
+- **Frontend**: HTML, CSS (design system), JavaScript, Chart.js
 - **Backend**: Python Flask (to be implemented)
 - **Database**: PostgreSQL (to be implemented)
 - **ML Model**: Linear Regression (to be implemented)
@@ -188,7 +188,7 @@ apps/templates/
 
 ## 📝 Notes
 
-- All templates use Argon Dashboard design
+- All templates use the dashboard design system
 - Bangla text uses Noto Sans Bengali font
 - Mobile-first responsive design
 - Chart.js for price visualizations

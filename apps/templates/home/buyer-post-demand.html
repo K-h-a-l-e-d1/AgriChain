@@ -1,0 +1,122 @@
+{% extends 'layouts/base-crop.html' %}
+
+{% block title %} চাহিদা পোস্ট করুন {% endblock title %}
+
+{% block content %}
+
+  <div class="header bg-primary pb-6">
+    <div class="container-fluid">
+      <div class="header-body">
+        <div class="row align-items-center py-4">
+          <div class="col-lg-6 col-7">
+            <h6 class="h2 text-white d-inline-block mb-0 bangla-text">চাহিদা পোস্ট করুন</h6>
+          </div>
+          <div class="col-lg-6 col-5 text-right">
+            <a href="/buyer/dashboard" class="btn btn-sm btn-primary btn-bangla">
+              <i class="ni ni-bold-left mr-1"></i>ড্যাশবোর্ড
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container-fluid mt--6">
+
+    <div class="row">
+      <div class="col-12">
+        <div class="card shadow">
+          <div class="card-header bg-transparent">
+            <h3 class="mb-0 bangla-text card-title-bangla">নতুন চাহিদা</h3>
+            {% if msg %}
+              <div class="mt-2 text-danger bangla-text">{{ msg }}</div>
+            {% endif %}
+          </div>
+          <div class="card-body">
+            <form method="post" action="">
+              <div class="row">
+                <div class="col-md-4 mb-3">
+                  <label class="form-control-label bangla-text">ফসল *</label>
+                  <select class="form-control" name="crop_id" required>
+                    <option value="">ফসল নির্বাচন করুন</option>
+                    {% for c in crops %}
+                      <option value="{{ c.id }}">{{ c.name_bn }}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                  <label class="form-control-label bangla-text">পরিমাণ *</label>
+                  <input type="number" step="0.01" min="0" name="quantity" class="form-control" placeholder="যেমন: 500" required>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                  <label class="form-control-label bangla-text">একক</label>
+                  <select class="form-control" name="unit">
+                    <option value="kg">কেজি</option>
+                    <option value="ton">টন</option>
+                    <option value="bag">বস্তা</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-4 mb-3">
+                  <label class="form-control-label bangla-text">প্রত্যাশিত মূল্য (টাকা/কেজি)</label>
+                  <input type="number" step="0.01" min="0" name="expected_price" class="form-control" placeholder="যেমন: 60">
+                </div>
+
+                <div class="col-md-4 mb-3">
+                  <label class="form-control-label bangla-text">জেলা</label>
+                  <select class="form-control" name="district_id">
+                    <option value="">জেলা নির্বাচন করুন</option>
+                    {% for d in districts %}
+                      <option value="{{ d.id }}">{{ d.name_bn }}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                  <label class="form-control-label bangla-text">উপজেলা</label>
+                  <select class="form-control" name="upazila_id">
+                    <option value="">উপজেলা নির্বাচন করুন</option>
+                    {% for u in upazilas %}
+                      <option value="{{ u.id }}">{{ u.name_bn }}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-control-label bangla-text">ফোন নম্বর</label>
+                  <input type="tel" name="contact_phone" class="form-control" placeholder="যেমন: +8801...">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <label class="form-control-label bangla-text">ইমেইল</label>
+                  <input type="email" name="contact_email" class="form-control" placeholder="যেমন: buyer@example.com">
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-12 mb-3">
+                  <label class="form-control-label bangla-text">বিবরণ</label>
+                  <textarea name="description" class="form-control" rows="4" placeholder="চাহিদার বিস্তারিত লিখুন"></textarea>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-info btn-bangla">
+                <i class="ni ni-check-bold mr-1"></i>সাবমিট
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {% include "includes/footer.html" %}
+
+  </div>
+
+{% endblock content %}

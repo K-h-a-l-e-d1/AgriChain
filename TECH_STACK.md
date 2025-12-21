@@ -1,8 +1,8 @@
-# 🛠️ AgriChainBd - Technology Stack
+# 🛠️ Technology Stack
 
 ## 📋 Overview
 
-This document describes all technologies, frameworks, and libraries used in the AgriChainBd project.
+This document describes all technologies, frameworks, and libraries used in the project.
 
 ---
 
@@ -18,10 +18,10 @@ This document describes all technologies, frameworks, and libraries used in the 
   - Grid system for responsive layouts
   - Utility classes for styling
   - Components (buttons, cards, forms, modals, etc.)
-- **Custom Design System** (Previously based on Argon Dashboard)
-  - File: `assets/css/argon.css` - Custom Bootstrap-based design system
-  - File: `assets/js/argon.js` - Custom JavaScript components
-  - Note: These files are renamed from Argon Dashboard but contain Bootstrap 4-based components
+- **Custom Design System (Dashboard UI)**
+  - Entry file: `assets/css/agrichain.css` - Bootstrap 4-based design system
+  - Entry file: `assets/js/agrichain.js` - JavaScript components
+  - Note: The project keeps the underlying theme implementation intact, but the application references the entry files.
 
 ### **Typography & Fonts**
 - **Noto Sans Bengali** - Google Fonts for Bangla language support
@@ -96,7 +96,7 @@ apps/
 
 ### **Primary Database**
 - **PostgreSQL** - Relational database management system
-  - Schema file: `database/agrichainbd_postgresql.sql`
+  - Schema file: `database/postgresql_schema.sql`
   - Status: Schema ready, models to be implemented
 
 ### **Development Database** (Current)
@@ -226,9 +226,8 @@ apps/
 - PostgreSQL (database - to be implemented)
 
 ### **Design System:**
-- Previously: Argon Dashboard (Bootstrap 4 based)
-- Now: AgriChainBd Custom Design (based on Bootstrap 4)
-- Files: `argon.css` and `argon.js` (renamed, but contain Bootstrap 4 components)
+- Dashboard UI (based on Bootstrap 4)
+  - Entry files: `dashboard.css` and `dashboard.js`
 
 ---
 
@@ -243,5 +242,5 @@ apps/
 ---
 
 **Last Updated**: 2025
-**Project**: AgriChainBd - Bangladesh Crop Price Dashboard
+**Project**: Bangladesh Crop Price Dashboard
 

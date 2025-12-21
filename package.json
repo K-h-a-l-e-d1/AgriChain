@@ -1,15 +1,15 @@
 {
-    "name": "argon-dashboard-flask",
+    "name": "agrichain-dashboard",
     "mastertemplate": "boilerplate-code-django-dashboard",
     "version": "1.0.4",
-    "description": "Template project - Django Boilerplate Code ",
+    "description": "Bangladesh Crop Price Dashboard",
     "scripts": {},
     "repository": {
         "type": "git",
-        "url": "https://github.com/creativetimofficial/argon-dashboard-flask"
+        "url": "https://example.com/agrichain"
     },
     "bugs": {
-        "url": "https://github.com/creativetimofficial/argon-dashboard-flask/issues",
+        "url": "https://example.com/agrichain/issues",
         "email": "support@appseed.us"
     },
     "author": "Creative-Tim / AppSeed.us",

@@ -129,79 +129,36 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <!-- Sample Data -->
-                  <tr>
-                    <td class="bangla-text">চাল</td>
-                    <td class="bangla-text">ঢাকা</td>
-                    <td class="bangla-text">ধানমন্ডি</td>
-                    <td>৫৫</td>
-                    <td>৬৫</td>
-                    <td><strong>৬০</strong></td>
-                    <td>
-                      <span class="text-success"><i class="fas fa-arrow-up"></i> ↑</span>
-                      <small class="text-muted bangla-text">+৩%</small>
-                    </td>
-                    <td>
-                      <span class="badge badge-primary bangla-text">সরকারি</span>
-                    </td>
-                    <td>
-                      <span class="badge badge-success bangla-text">✓ যাচাইকৃত</span>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="bangla-text">চাল</td>
-                    <td class="bangla-text">ঢাকা</td>
-                    <td class="bangla-text">ধানমন্ডি</td>
-                    <td>৫৮</td>
-                    <td>৬৮</td>
-                    <td><strong>৬৩</strong></td>
-                    <td>
-                      <span class="text-success"><i class="fas fa-arrow-up"></i> ↑</span>
-                      <small class="text-muted bangla-text">+২%</small>
-                    </td>
-                    <td>
-                      <span class="badge badge-info bangla-text">এজেন্ট</span>
-                    </td>
-                    <td>
-                      <span class="badge badge-success bangla-text">✓ যাচাইকৃত</span>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="bangla-text">আলু</td>
-                    <td class="bangla-text">রাজশাহী</td>
-                    <td class="bangla-text">পবা</td>
-                    <td>২৫</td>
-                    <td>৩০</td>
-                    <td><strong>২৭.৫</strong></td>
-                    <td>
-                      <span class="text-danger"><i class="fas fa-arrow-down"></i> ↓</span>
-                      <small class="text-muted bangla-text">-৫%</small>
-                    </td>
-                    <td>
-                      <span class="badge badge-info bangla-text">এজেন্ট</span>
-                    </td>
-                    <td>
-                      <span class="badge badge-warning bangla-text">⚠ পর্যালোচনাধীন</span>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="bangla-text">পেঁয়াজ</td>
-                    <td class="bangla-text">চট্টগ্রাম</td>
-                    <td class="bangla-text">হাটহাজারী</td>
-                    <td>৮০</td>
-                    <td>৯৫</td>
-                    <td><strong>৮৭.৫</strong></td>
-                    <td>
-                      <span class="text-warning"><i class="fas fa-arrow-right"></i> ↔</span>
-                      <small class="text-muted bangla-text">০%</small>
-                    </td>
-                    <td>
-                      <span class="badge badge-primary bangla-text">সরকারি</span>
-                    </td>
-                    <td>
-                      <span class="badge badge-success bangla-text">✓ যাচাইকৃত</span>
-                    </td>
-                  </tr>
+                  {% if prices and prices|length > 0 %}
+                    {% for p in prices %}
+                    <tr>
+                      <td class="bangla-text">{{ p.crop_name_bn }}</td>
+                      <td class="bangla-text">{{ p.district_name_bn }}</td>
+                      <td class="bangla-text">{{ p.upazila_name_bn or '-' }}</td>
+                      <td>{{ p.min_price }}</td>
+                      <td>{{ p.max_price }}</td>
+                      <td><strong>{{ p.avg_price }}</strong></td>
+                      <td>
+                        <span class="text-muted"><i class="fas fa-arrow-right"></i> ↔</span>
+                        <small class="text-muted bangla-text">-</small>
+                      </td>
+                      <td>
+                        {% if p.price_type == 'government' %}
+                          <span class="badge badge-primary bangla-text">সরকারি</span>
+                        {% else %}
+                          <span class="badge badge-info bangla-text">এজেন্ট</span>
+                        {% endif %}
+                      </td>
+                      <td>
+                        <span class="badge badge-success bangla-text">✓ যাচাইকৃত</span>
+                      </td>
+                    </tr>
+                    {% endfor %}
+                  {% else %}
+                    <tr>
+                      <td colspan="9" class="text-center text-muted bangla-text">কোনো মূল্য পাওয়া যায়নি</td>
+                    </tr>
+                  {% endif %}
                 </tbody>
               </table>
             </div>

@@ -12,7 +12,7 @@
 
 #### Step 1: Open PowerShell in Project Folder
 
-1. Navigate to: `E:\argon-dashboard-flask-master`
+1. Navigate to: `E:\AgriChain`
 2. Right-click in folder → **"Open in Terminal"** or **"Open PowerShell window here"**
 
 #### Step 2: Create Virtual Environment (First Time Only)
@@ -102,13 +102,30 @@ flask run --port=5001
 
 ---
 
-## 🎯 No Database Setup Needed!
+## 🐘 PostgreSQL (Recommended)
 
-- SQLite database is **automatically created** on first run
-- No configuration needed
-- Database file: `apps/db.sqlite3` (created automatically)
+If you want the project to run using PostgreSQL:
 
-**You can run the app immediately** - database setup comes later!
+1. Create database: `crop_price_db`
+2. Import schema: `database/postgresql_schema.sql` (pgAdmin Query Tool → F5)
+3. Create `.env` in project root:
+```env
+DEBUG=True
+SECRET_KEY=your-secret-key-change-this
+
+DB_ENGINE=postgresql
+DB_USERNAME=postgres
+DB_PASS=your_postgres_password
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=crop_price_db
+
+GOOGLE_MAPS_API_KEY=your_google_maps_key
+```
+
+Full guide: `database/POSTGRESQL_SETUP_GUIDE.md`
+
+If you do not configure PostgreSQL, the app can still run using SQLite by default (`apps/db.sqlite3`).
 
 ---
 

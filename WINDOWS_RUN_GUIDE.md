@@ -42,7 +42,7 @@ python -m ensurepip --upgrade
 ### Step 2: Navigate to Project Folder
 
 ```cmd
-cd E:\argon-dashboard-flask-master
+cd E:\AgriChain
 ```
 
 **Or if you're in a different location:**
@@ -106,6 +106,17 @@ notepad .env
 ```env
 DEBUG=True
 SECRET_KEY=your-secret-key-here-change-this
+
+# PostgreSQL (set these to use PostgreSQL instead of SQLite)
+DB_ENGINE=postgresql
+DB_USERNAME=postgres
+DB_PASS=your_postgres_password
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=crop_price_db
+
+# Google Maps (for /map)
+GOOGLE_MAPS_API_KEY=your_google_maps_key
 ```
 
 **Save and close** (Ctrl+S, then close Notepad)
@@ -171,8 +182,8 @@ Then access: `http://localhost:5001`
 **Solution:**
 1. **Check Flask is running** - You should see "Running on http://..."
 2. **Clear browser cache**: Press `Ctrl + F5`
-3. **Check browser console**: Press `F12` → Network tab → Look for `argon.css`
-4. **Try direct URL**: `http://localhost:5000/static/assets/css/argon.css`
+3. **Check browser console**: Press `F12` → Network tab → Look for `agrichain.css`
+4. **Try direct URL**: `http://localhost:5000/static/assets/css/agrichain.css`
 
 ### Issue 6: PowerShell Script Execution Error
 
@@ -189,7 +200,7 @@ Then try activating venv again.
 
 ```cmd
 # Navigate to project
-cd E:\argon-dashboard-flask-master
+cd E:\AgriChain
 
 # Create virtual environment
 python -m venv venv
@@ -228,11 +239,30 @@ After running, check:
 ## 🎯 What Happens When You Run
 
 1. **Flask starts** on `http://localhost:5000`
-2. **SQLite database** is automatically created in `apps/db.sqlite3` (first run)
+2. By default it can use **SQLite** (`apps/db.sqlite3`)
+3. If you set PostgreSQL env vars (`DB_ENGINE=postgresql` etc.), it will use **PostgreSQL**
 3. **Static files** (CSS/JS) are served from `apps/static/`
 4. **Templates** are rendered from `apps/templates/`
 
-**No database setup needed** - SQLite works automatically!
+---
+
+## 🐘 PostgreSQL Setup (Copy-Paste)
+
+1. Create database in pgAdmin: `crop_price_db`
+2. Import schema:
+   - Open `database/postgresql_schema.sql`
+   - Copy all
+   - Paste into pgAdmin Query Tool for `crop_price_db`
+   - Execute (F5)
+3. Verify tables:
+```sql
+SELECT table_name
+FROM information_schema.tables
+WHERE table_schema = 'public'
+ORDER BY table_name;
+```
+
+Full guide: `database/POSTGRESQL_SETUP_GUIDE.md`
 
 ---
 
@@ -240,8 +270,7 @@ After running, check:
 
 - ✅ **Frontend**: CSS, Bootstrap, JavaScript (working)
 - ✅ **Backend**: Flask (working)
-- ✅ **Database**: SQLite (automatic, no setup needed)
-- ⚠️ **PostgreSQL**: Not needed yet (can configure later)
+- ✅ **Database**: SQLite (default) or PostgreSQL (recommended when configured)
 
 ---
 
@@ -255,10 +284,9 @@ After running, check:
 2. **Create database models** (when ready):
    - Users, Prices, Crops, Districts, etc.
 
-3. **Configure PostgreSQL** (optional, for production):
-   - Install PostgreSQL
-   - Update `.env` file
-   - Change `DEBUG=False`
+3. **Configure PostgreSQL** (recommended):
+   - Follow `database/POSTGRESQL_SETUP_GUIDE.md`
+   - Add the PostgreSQL env vars in `.env`
 
 ---
 

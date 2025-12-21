@@ -132,18 +132,39 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <td class="bangla-text">চাল</td>
-                    <td class="bangla-text">৫০০ কেজি</td>
-                    <td>৬০ টাকা/কেজি</td>
-                    <td class="bangla-text">ঢাকা</td>
-                    <td><span class="badge badge-success bangla-text">সক্রিয়</span></td>
-                    <td><span class="badge badge-primary">২</span></td>
-                    <td>
-                      <a href="#" class="btn btn-sm btn-primary btn-bangla">বিস্তারিত</a>
-                    </td>
-                  </tr>
-                  <!-- More listings -->
+                  {% if my_stock and my_stock|length > 0 %}
+                    {% for s in my_stock %}
+                    <tr>
+                      <td class="bangla-text">{{ s.crop_name_bn }}</td>
+                      <td class="bangla-text">{{ s.quantity }} {{ s.unit }}</td>
+                      <td>
+                        {% if s.expected_price %}
+                          {{ s.expected_price }} টাকা/{{ s.unit }}
+                        {% else %}
+                          -
+                        {% endif %}
+                      </td>
+                      <td class="bangla-text">{{ s.district_name_bn or '-' }}</td>
+                      <td>
+                        {% if s.status == 'active' %}
+                          <span class="badge badge-success bangla-text">সক্রিয়</span>
+                        {% elif s.status == 'sold' %}
+                          <span class="badge badge-primary bangla-text">বিক্রি হয়েছে</span>
+                        {% else %}
+                          <span class="badge badge-secondary bangla-text">নিষ্ক্রিয়</span>
+                        {% endif %}
+                      </td>
+                      <td><span class="badge badge-primary">0</span></td>
+                      <td>
+                        <a href="/farmer/stock/{{ s.id }}/edit" class="btn btn-sm btn-primary btn-bangla">এডিট</a>
+                      </td>
+                    </tr>
+                    {% endfor %}
+                  {% else %}
+                    <tr>
+                      <td colspan="7" class="text-center text-muted bangla-text">আপনার কোনো ফসল তালিকা নেই</td>
+                    </tr>
+                  {% endif %}
                 </tbody>
               </table>
             </div>

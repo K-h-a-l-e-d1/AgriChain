@@ -2,14 +2,14 @@
 
 ## 🎯 Project Overview
 
-**Bangladesh Crop Price Dashboard** - An agricultural marketplace platform to help farmers get fair prices by eliminating middlemen. Built with Flask backend and Argon Dashboard frontend design.
+**Bangladesh Crop Price Dashboard** - An agricultural marketplace platform to help farmers get fair prices by eliminating middlemen. Built with Flask backend and the dashboard UI design system.
 
 ---
 
 ## ✅ What's Currently Implemented
 
 ### 1. **Frontend (Complete)**
-- ✅ All HTML templates with Argon Dashboard design
+- ✅ All HTML templates with dashboard design system
 - ✅ Bangla language support (Noto Sans Bengali font)
 - ✅ Responsive mobile-first design
 - ✅ All static files (CSS, JS, fonts, images)
@@ -49,7 +49,7 @@
 ## 📁 Current Project Structure
 
 ```
-argon-dashboard-flask-master/
+AgriChain/
 ├── apps/
 │   ├── __init__.py              # Flask app factory
 │   ├── config.py                # Configuration (SQLite/PostgreSQL)
@@ -193,7 +193,7 @@ argon-dashboard-flask-master/
 - ✅ Error pages (403, 404, 500)
 
 ### **Design Features:**
-- ✅ Argon Dashboard styling
+- ✅ Dashboard styling
 - ✅ Bangla language throughout
 - ✅ Mobile-responsive
 - ✅ Chart.js ready
@@ -205,9 +205,9 @@ argon-dashboard-flask-master/
 
 **Frontend:**
 - HTML + Jinja2 templates
-- CSS (Argon Dashboard)
-- Bootstrap (included in Argon)
-- JavaScript (jQuery, Bootstrap JS, Argon JS)
+- CSS (design system)
+- Bootstrap 4
+- JavaScript (jQuery, Bootstrap JS)
 - Chart.js (for price charts)
 - Google Maps API
 
@@ -229,7 +229,7 @@ argon-dashboard-flask-master/
 | Component | Status | Notes |
 |-----------|--------|-------|
 | **Frontend Templates** | ✅ 100% | All pages created |
-| **CSS/Design** | ✅ 100% | Argon Dashboard working |
+| **CSS/Design** | ✅ 100% | Dashboard design working |
 | **Static Files** | ✅ 100% | All assets in place |
 | **Flask App** | ✅ 100% | Configured and running |
 | **Basic Auth** | ✅ 80% | Login/Register work, needs user_type |

@@ -1,7 +1,7 @@
 <nav id="navbar-main" class="navbar navbar-horizontal navbar-transparent navbar-main navbar-expand-lg navbar-light">
   <div class="container">
     <a class="navbar-brand" href="/">
-      <img src="{{ url_for('static', filename='assets/img/brand/white.png') }}" alt="কৃষকের ন্যায্য দাম">
+      <img src="{{ url_for('static', filename='assets/img/brand/AgriChainBD-logo.jpg') }}" onerror="this.onerror=null;this.src='{{ url_for('static', filename='assets/img/brand/agrichain-white.svg') }}';" alt="কৃষকের ন্যায্য দাম" style="height: 32px;">
     </a>
     <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
@@ -11,7 +11,7 @@
         <div class="row">
           <div class="col-6 collapse-brand">
             <a href="/">
-              <img src="{{ url_for('static', filename='assets/img/brand/blue.png') }}">
+              <img src="{{ url_for('static', filename='assets/img/brand/AgriChainBD-logo.jpg') }}" onerror="this.onerror=null;this.src='{{ url_for('static', filename='assets/img/brand/agrichain-dark.svg') }}';" style="height: 32px;">
             </a>
           </div>
           <div class="col-6 collapse-close">
@@ -37,12 +37,12 @@
       <hr class="d-lg-none" />
       <ul class="navbar-nav align-items-lg-center ml-lg-auto">
         <li class="nav-item d-none d-lg-block ml-lg-4">
-          <a href="/proversion" 
+          <a href="{{ url_for('home_blueprint.proversion') }}" 
              class="btn btn-neutral btn-icon">
             <span class="btn-inner--icon">
               <i class="fas fa-rocket mr-2"></i>
             </span>
-            <span class="nav-link-inner--text bangla-text">AgriChainBd Pro Version</span>
+            <span class="nav-link-inner--text bangla-text">AgriChainBD</span>
           </a>
         </li>
       </ul>

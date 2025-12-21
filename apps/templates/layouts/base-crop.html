@@ -1,8 +1,8 @@
 <!--
 =========================================================
-* AgriChainBd - Bangladesh Crop Price Dashboard
+* Bangladesh Crop Price Dashboard
 * Agricultural Marketplace Platform
-* Created by AgriChainBd Team
+* Created by Team
 =========================================================
 -->
 <!DOCTYPE html>
@@ -28,8 +28,8 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='assets/vendor/nucleo/css/nucleo.css') }}" type="text/css">
   <link rel="stylesheet" href="{{ url_for('static', filename='assets/vendor/@fortawesome/fontawesome-free/css/all.min.css') }}" type="text/css">
   
-  <!-- AgriChainBd Dashboard CSS (Bootstrap 4 based design system) -->
-  <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/argon.css') }}?v=1.2.0" type="text/css">
+  <!-- Dashboard CSS (Bootstrap 4 based design system) -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/agrichain.css') }}?v=1.2.0" type="text/css">
   
   <!-- Google Maps API -->
   <!-- Note: Loaded only on map.html page, not in base template -->
@@ -42,6 +42,12 @@
     .bangla-text {
       font-family: 'Noto Sans Bengali', sans-serif;
       font-size: 1.1em;
+    }
+    .bg-opacity-10 {
+      background-color: rgba(255, 255, 255, 0.1) !important;
+    }
+    .bg-white.bg-opacity-10 {
+      background-color: rgba(255, 255, 255, 0.1) !important;
     }
     .btn-bangla {
       font-family: 'Noto Sans Bengali', sans-serif;
@@ -77,8 +83,8 @@
   <!-- Specific JS goes HERE --> 
   {% block javascripts %}{% endblock javascripts %}
 
-  <!-- AgriChainBd Dashboard JS (Bootstrap 4 + custom components) -->
-  <script src="{{ url_for('static', filename='assets/js/argon.js') }}?v=1.2.0"></script>
+  <!-- Dashboard JS (Bootstrap 4 + custom components) -->
+  <script src="{{ url_for('static', filename='assets/js/agrichain.js') }}?v=1.2.0"></script>
 
 </body>
 

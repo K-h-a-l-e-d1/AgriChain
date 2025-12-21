@@ -8,6 +8,13 @@
 -- CREATE DATABASE crop_price_db;
 -- \c crop_price_db;
 
+BEGIN;
+
+DROP SCHEMA IF EXISTS public CASCADE;
+CREATE SCHEMA public;
+GRANT ALL ON SCHEMA public TO public;
+SET search_path TO public;
+
 -- ============================================================
 -- 1. USERS TABLE (Farmer, Agent, Buyer, Admin)
 -- ============================================================
@@ -18,7 +25,7 @@ CREATE TABLE IF NOT EXISTS users (
     email VARCHAR(64) UNIQUE,
     phone VARCHAR(20),
     password BYTEA NOT NULL,
-    user_type VARCHAR(20) NOT NULL CHECK (user_type IN ('farmer', 'agent', 'buyer', 'admin')),
+    user_type VARCHAR(20) NOT NULL DEFAULT 'farmer' CHECK (user_type IN ('farmer', 'agent', 'buyer', 'admin')),
     name VARCHAR(100),
     district VARCHAR(50),
     upazila VARCHAR(50),
@@ -72,14 +79,14 @@ CREATE INDEX idx_districts_division ON districts(division_id);
 
 -- Insert 8 Districts (Phase 1)
 INSERT INTO districts (division_id, name_en, name_bn, code) VALUES
-(1, 'Dhaka', 'ঢাকা', 'DHA-01'),
-(2, 'Chattogram', 'চট্টগ্রাম', 'CTG-01'),
-(3, 'Rajshahi', 'রাজশাহী', 'RAJ-01'),
-(4, 'Khulna', 'খুলনা', 'KHU-01'),
-(5, 'Barishal', 'বরিশাল', 'BAR-01'),
-(6, 'Sylhet', 'সিলেট', 'SYL-01'),
-(7, 'Rangpur', 'রংপুর', 'RAN-01'),
-(8, 'Mymensingh', 'ময়মনসিংহ', 'MYM-01')
+((SELECT id FROM divisions WHERE code = 'DHA'), 'Dhaka', 'ঢাকা', 'DHA-01'),
+((SELECT id FROM divisions WHERE code = 'CTG'), 'Chattogram', 'চট্টগ্রাম', 'CTG-01'),
+((SELECT id FROM divisions WHERE code = 'RAJ'), 'Rajshahi', 'রাজশাহী', 'RAJ-01'),
+((SELECT id FROM divisions WHERE code = 'KHU'), 'Khulna', 'খুলনা', 'KHU-01'),
+((SELECT id FROM divisions WHERE code = 'BAR'), 'Barishal', 'বরিশাল', 'BAR-01'),
+((SELECT id FROM divisions WHERE code = 'SYL'), 'Sylhet', 'সিলেট', 'SYL-01'),
+((SELECT id FROM divisions WHERE code = 'RAN'), 'Rangpur', 'রংপুর', 'RAN-01'),
+((SELECT id FROM divisions WHERE code = 'MYM'), 'Mymensingh', 'ময়মনসিংহ', 'MYM-01')
 ON CONFLICT (code) DO NOTHING;
 
 -- ============================================================
@@ -91,17 +98,17 @@ CREATE TABLE IF NOT EXISTS upazilas (
     district_id INTEGER REFERENCES districts(id),
     name_en VARCHAR(50) NOT NULL,
     name_bn VARCHAR(50) NOT NULL,
-    code VARCHAR(10)
+    code VARCHAR(10) UNIQUE
 );
 
 CREATE INDEX idx_upazilas_district ON upazilas(district_id);
 
 -- Sample Upazilas (Add more as needed)
 INSERT INTO upazilas (district_id, name_en, name_bn, code) VALUES
-(1, 'Dhanmondi', 'ধানমন্ডি', 'DHA-DH'),
-(1, 'Gulshan', 'গুলশান', 'DHA-GU'),
-(2, 'Hathazari', 'হাটহাজারী', 'CTG-HA'),
-(3, 'Paba', 'পবা', 'RAJ-PA')
+((SELECT id FROM districts WHERE code = 'DHA-01'), 'Dhanmondi', 'ধানমন্ডি', 'DHA-DH'),
+((SELECT id FROM districts WHERE code = 'DHA-01'), 'Gulshan', 'গুলশান', 'DHA-GU'),
+((SELECT id FROM districts WHERE code = 'CTG-01'), 'Hathazari', 'হাটহাজারী', 'CTG-HA'),
+((SELECT id FROM districts WHERE code = 'RAJ-01'), 'Paba', 'পবা', 'RAJ-PA')
 ON CONFLICT DO NOTHING;
 
 -- ============================================================
@@ -410,15 +417,19 @@ END;
 $$ language 'plpgsql';
 
 -- Triggers: Auto-update updated_at
+DROP TRIGGER IF EXISTS update_users_updated_at ON users;
 CREATE TRIGGER update_users_updated_at BEFORE UPDATE ON users
     FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
 
+DROP TRIGGER IF EXISTS update_prices_updated_at ON prices;
 CREATE TRIGGER update_prices_updated_at BEFORE UPDATE ON prices
     FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
 
+DROP TRIGGER IF EXISTS update_farmer_stock_updated_at ON farmer_stock;
 CREATE TRIGGER update_farmer_stock_updated_at BEFORE UPDATE ON farmer_stock
     FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
 
+DROP TRIGGER IF EXISTS update_buyer_requests_updated_at ON buyer_requests;
 CREATE TRIGGER update_buyer_requests_updated_at BEFORE UPDATE ON buyer_requests
     FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
 
@@ -431,3 +442,77 @@ CREATE TRIGGER update_buyer_requests_updated_at BEFORE UPDATE ON buyer_requests
 -- SELECT COUNT(*) FROM divisions;
 -- SELECT COUNT(*) FROM districts;
 -- SELECT COUNT(*) FROM crops;
+
+-- ============================================================
+-- REQUIRED QUERIES (Copy-Paste Ready Examples)
+-- ============================================================
+
+-- 1) Get latest approved prices (uses the view)
+-- SELECT * FROM v_latest_prices LIMIT 200;
+
+-- 2) Price dashboard (latest approved prices per crop + district)
+-- SELECT
+--   c.code AS crop_code,
+--   c.name_bn AS crop_name_bn,
+--   d.code AS district_code,
+--   d.name_bn AS district_name_bn,
+--   p.price_type,
+--   p.min_price,
+--   p.max_price,
+--   p.avg_price,
+--   p.unit,
+--   p.currency,
+--   p.price_date
+-- FROM prices p
+-- JOIN crops c ON c.id = p.crop_id
+-- JOIN districts d ON d.id = p.district_id
+-- WHERE p.status = 'approved'
+--   AND p.price_date = (SELECT MAX(p2.price_date) FROM prices p2 WHERE p2.crop_id = p.crop_id AND p2.district_id = p.district_id AND p2.price_type = p.price_type AND p2.status = 'approved')
+-- ORDER BY p.price_date DESC, c.code, d.code;
+
+-- 3) Insert an agent price submission (pending)
+-- INSERT INTO prices (crop_id, district_id, upazila_id, price_type, min_price, max_price, avg_price, submitted_by, photo_url, status, price_date)
+-- VALUES (
+--   (SELECT id FROM crops WHERE code = 'RICE'),
+--   (SELECT id FROM districts WHERE code = 'DHA-01'),
+--   (SELECT id FROM upazilas WHERE code = 'DHA-DH'),
+--   'agent',
+--   55.00,
+--   65.00,
+--   60.00,
+--   NULL,
+--   NULL,
+--   'pending',
+--   CURRENT_DATE
+-- );
+
+-- 4) Admin approves a price
+-- UPDATE prices
+-- SET status = 'approved', verified_by = NULL, verified_at = CURRENT_TIMESTAMP
+-- WHERE id = 1;
+
+-- 5) Admin rejects a price (with reason)
+-- UPDATE prices
+-- SET status = 'rejected', flagged_reason = 'Invalid market photo / outlier', verified_by = NULL, verified_at = CURRENT_TIMESTAMP
+-- WHERE id = 1;
+
+-- 6) Marketplace: list active farmer stock
+-- SELECT fs.id, u.username AS farmer_username, c.name_bn AS crop_name_bn, fs.quantity, fs.expected_price, d.name_bn AS district_name_bn
+-- FROM farmer_stock fs
+-- JOIN users u ON u.id = fs.farmer_id
+-- JOIN crops c ON c.id = fs.crop_id
+-- JOIN districts d ON d.id = fs.district_id
+-- WHERE fs.status = 'active'
+-- ORDER BY fs.created_at DESC;
+
+-- 7) Marketplace: list active buyer requests
+-- SELECT br.id, u.username AS buyer_username, c.name_bn AS crop_name_bn, br.quantity, br.expected_price, d.name_bn AS district_name_bn
+-- FROM buyer_requests br
+-- JOIN users u ON u.id = br.buyer_id
+-- JOIN crops c ON c.id = br.crop_id
+-- JOIN districts d ON d.id = br.district_id
+-- WHERE br.status = 'active'
+-- ORDER BY br.created_at DESC;
+
+COMMIT;
+

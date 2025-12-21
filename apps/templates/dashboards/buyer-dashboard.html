@@ -126,18 +126,39 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <td class="bangla-text">চাল</td>
-                    <td class="bangla-text">৫০০ কেজি</td>
-                    <td>৬০ টাকা/কেজি</td>
-                    <td class="bangla-text">ঢাকা</td>
-                    <td><span class="badge badge-primary">২</span></td>
-                    <td><span class="badge badge-success bangla-text">সক্রিয়</span></td>
-                    <td>
-                      <a href="#" class="btn btn-sm btn-primary btn-bangla">বিস্তারিত</a>
-                    </td>
-                  </tr>
-                  <!-- More demands -->
+                  {% if my_demands and my_demands|length > 0 %}
+                    {% for d in my_demands %}
+                    <tr>
+                      <td class="bangla-text">{{ d.crop_name_bn }}</td>
+                      <td class="bangla-text">{{ d.quantity }} {{ d.unit }}</td>
+                      <td>
+                        {% if d.expected_price %}
+                          {{ d.expected_price }} টাকা/{{ d.unit }}
+                        {% else %}
+                          -
+                        {% endif %}
+                      </td>
+                      <td class="bangla-text">{{ d.district_name_bn or '-' }}</td>
+                      <td><span class="badge badge-primary">0</span></td>
+                      <td>
+                        {% if d.status == 'active' %}
+                          <span class="badge badge-success bangla-text">সক্রিয়</span>
+                        {% elif d.status == 'fulfilled' %}
+                          <span class="badge badge-primary bangla-text">সম্পন্ন</span>
+                        {% else %}
+                          <span class="badge badge-secondary bangla-text">বাতিল</span>
+                        {% endif %}
+                      </td>
+                      <td>
+                        <a href="#" class="btn btn-sm btn-primary btn-bangla">বিস্তারিত</a>
+                      </td>
+                    </tr>
+                    {% endfor %}
+                  {% else %}
+                    <tr>
+                      <td colspan="7" class="text-center text-muted bangla-text">আপনার কোনো চাহিদা নেই</td>
+                    </tr>
+                  {% endif %}
                 </tbody>
               </table>
             </div>

@@ -15,7 +15,7 @@ from apps.authentication import blueprint
 from apps.authentication.forms import LoginForm, CreateAccountForm
 from apps.authentication.models import Users
 
-from apps.authentication.util import verify_pass
+from apps.authentication.util import verify_pass, hash_pass
 
 
 @blueprint.route('/')
@@ -90,6 +90,31 @@ def register():
 
     else:
         return render_template('accounts/register-crop.html', form=create_account_form)
+
+
+@blueprint.route('/forgot-password', methods=['GET', 'POST'])
+def forgot_password():
+    msg = None
+    success = False
+
+    if request.method == 'POST':
+        username = request.form.get('username', '').strip()
+        email = request.form.get('email', '').strip()
+        password = request.form.get('password', '')
+
+        if not username or not email or not password:
+            msg = 'Please complete all fields'
+        else:
+            user = Users.query.filter_by(username=username).first()
+            if not user or (user.email or '').lower() != email.lower():
+                msg = 'Invalid username or email'
+            else:
+                user.password = hash_pass(password)
+                db.session.commit()
+                msg = 'Password updated. Please <a href="/login">login</a>'
+                success = True
+
+    return render_template('accounts/forgot-password.html', msg=msg, success=success)
 
 
 @blueprint.route('/logout')

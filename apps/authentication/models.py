@@ -11,12 +11,20 @@ from apps.authentication.util import hash_pass
 
 class Users(db.Model, UserMixin):
 
-    __tablename__ = 'Users'
+    __tablename__ = 'users'
 
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(64), unique=True)
     email = db.Column(db.String(64), unique=True)
+    phone = db.Column(db.String(20))
     password = db.Column(db.LargeBinary)
+    user_type = db.Column(db.String(20), default='farmer')
+    name = db.Column(db.String(100))
+    district = db.Column(db.String(50))
+    upazila = db.Column(db.String(50))
+    is_active = db.Column(db.Boolean, default=True)
+    created_at = db.Column(db.DateTime)
+    updated_at = db.Column(db.DateTime)
 
     def __init__(self, **kwargs):
         for property, value in kwargs.items():

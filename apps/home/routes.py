@@ -4,9 +4,20 @@ Copyright (c) 2019 - present AppSeed.us
 """
 
 from apps.home import blueprint
-from flask import render_template, request
+from flask import render_template, request, redirect, url_for
 from flask_login import login_required
 from jinja2 import TemplateNotFound
+from decouple import config
+
+from decimal import Decimal
+
+from flask_login import current_user
+
+from sqlalchemy import text
+
+from apps import db
+
+from apps.home.models import Crops, Districts, Upazilas, FarmerStock, BuyerRequests
 
 
 @blueprint.route('/')
@@ -18,7 +29,30 @@ def index():
 @blueprint.route('/price-dashboard')
 def price_dashboard():
     """Market Price Dashboard"""
-    return render_template('home/price-dashboard.html', segment='price-dashboard')
+    try:
+        prices = db.session.execute(
+            text(
+                """
+                SELECT
+                  id,
+                  crop_name_bn,
+                  district_name_bn,
+                  upazila_name_bn,
+                  price_type,
+                  min_price,
+                  max_price,
+                  avg_price,
+                  status,
+                  price_date
+                FROM v_latest_prices
+                LIMIT 200
+                """
+            )
+        ).mappings().all()
+    except Exception:
+        prices = []
+
+    return render_template('home/price-dashboard.html', segment='price-dashboard', prices=prices)
 
 @blueprint.route('/price-prediction')
 def price_prediction():
@@ -30,10 +64,340 @@ def marketplace():
     """Buyer-Farmer Marketplace"""
     return render_template('home/marketplace.html', segment='marketplace')
 
+
+def _role_required(expected_role):
+    if not current_user.is_authenticated:
+        return False
+    return (current_user.user_type or '') == expected_role
+
+
+@blueprint.route('/farmer/dashboard')
+@login_required
+def farmer_dashboard():
+    if not _role_required('farmer'):
+        return render_template('home/page-403.html'), 403
+
+    my_stock = db.session.execute(
+        text(
+            """
+            SELECT
+              fs.id,
+              c.name_bn AS crop_name_bn,
+              fs.quantity,
+              fs.unit,
+              fs.expected_price,
+              d.name_bn AS district_name_bn,
+              fs.status,
+              fs.created_at
+            FROM farmer_stock fs
+            JOIN crops c ON c.id = fs.crop_id
+            LEFT JOIN districts d ON d.id = fs.district_id
+            WHERE fs.farmer_id = :farmer_id
+            ORDER BY fs.created_at DESC
+            LIMIT 100
+            """
+        ),
+        {'farmer_id': current_user.id},
+    ).mappings().all()
+
+    return render_template(
+        'dashboards/farmer-dashboard.html',
+        segment='farmer-dashboard',
+        my_stock=my_stock,
+        my_stock_count=len(my_stock),
+    )
+
+
+@blueprint.route('/buyer/dashboard')
+@login_required
+def buyer_dashboard():
+    if not _role_required('buyer'):
+        return render_template('home/page-403.html'), 403
+
+    my_demands = db.session.execute(
+        text(
+            """
+            SELECT
+              br.id,
+              c.name_bn AS crop_name_bn,
+              br.quantity,
+              br.unit,
+              br.expected_price,
+              d.name_bn AS district_name_bn,
+              br.status,
+              br.created_at
+            FROM buyer_requests br
+            JOIN crops c ON c.id = br.crop_id
+            LEFT JOIN districts d ON d.id = br.district_id
+            WHERE br.buyer_id = :buyer_id
+            ORDER BY br.created_at DESC
+            LIMIT 100
+            """
+        ),
+        {'buyer_id': current_user.id},
+    ).mappings().all()
+
+    return render_template(
+        'dashboards/buyer-dashboard.html',
+        segment='buyer-dashboard',
+        my_demands=my_demands,
+        my_demands_count=len(my_demands),
+    )
+
+
+@blueprint.route('/agent/dashboard')
+@login_required
+def agent_dashboard():
+    if not _role_required('agent'):
+        return render_template('home/page-403.html'), 403
+
+    return render_template('dashboards/agent-dashboard.html', segment='agent-dashboard')
+
+
+@blueprint.route('/admin/dashboard')
+@login_required
+def admin_dashboard():
+    if not _role_required('admin'):
+        return render_template('home/page-403.html'), 403
+
+    return render_template('dashboards/admin-dashboard.html', segment='admin-dashboard')
+
+
+@blueprint.route('/farmer/post-crop', methods=['GET', 'POST'])
+@login_required
+def farmer_post_crop():
+    if not _role_required('farmer'):
+        return render_template('home/page-403.html'), 403
+
+    crops = Crops.query.order_by(Crops.name_bn.asc()).all()
+    districts = Districts.query.order_by(Districts.name_bn.asc()).all()
+    upazilas = Upazilas.query.order_by(Upazilas.name_bn.asc()).all()
+
+    if request.method == 'POST':
+        crop_id = (request.form.get('crop_id') or '').strip()
+        quantity_raw = (request.form.get('quantity') or '').strip()
+        unit = (request.form.get('unit') or 'kg').strip() or 'kg'
+        expected_price_raw = (request.form.get('expected_price') or '').strip()
+        district_id = (request.form.get('district_id') or '').strip()
+        upazila_id = (request.form.get('upazila_id') or '').strip()
+        location_details = (request.form.get('location_details') or '').strip()
+        photo_url = (request.form.get('photo_url') or '').strip()
+        description = (request.form.get('description') or '').strip()
+
+        if not crop_id or not quantity_raw:
+            return render_template(
+                'home/farmer-post-crop.html',
+                segment='post-crop',
+                crops=crops,
+                districts=districts,
+                upazilas=upazilas,
+                msg='ফসল এবং পরিমাণ বাধ্যতামূলক।'
+            )
+
+        try:
+            quantity = Decimal(quantity_raw)
+        except Exception:
+            return render_template(
+                'home/farmer-post-crop.html',
+                segment='post-crop',
+                crops=crops,
+                districts=districts,
+                upazilas=upazilas,
+                msg='পরিমাণ সঠিক নয়।'
+            )
+
+        expected_price = None
+        if expected_price_raw:
+            try:
+                expected_price = Decimal(expected_price_raw)
+            except Exception:
+                expected_price = None
+
+        stock = FarmerStock(
+            farmer_id=current_user.id,
+            crop_id=int(crop_id),
+            quantity=quantity,
+            unit=unit,
+            expected_price=expected_price,
+            district_id=int(district_id) if district_id else None,
+            upazila_id=int(upazila_id) if upazila_id else None,
+            location_details=location_details or None,
+            photo_url=photo_url or None,
+            description=description or None,
+            status='active',
+        )
+
+        db.session.add(stock)
+        db.session.commit()
+
+        return redirect('/farmer/dashboard')
+
+    return render_template(
+        'home/farmer-post-crop.html',
+        segment='post-crop',
+        crops=crops,
+        districts=districts,
+        upazilas=upazilas,
+        msg=None
+    )
+
+
+@blueprint.route('/farmer/stock/<int:stock_id>/edit', methods=['GET', 'POST'])
+@login_required
+def farmer_edit_stock(stock_id):
+    if not _role_required('farmer'):
+        return render_template('home/page-403.html'), 403
+
+    stock = FarmerStock.query.filter_by(id=stock_id, farmer_id=current_user.id).first()
+    if not stock:
+        return render_template('home/page-404.html'), 404
+
+    crops = Crops.query.order_by(Crops.name_bn.asc()).all()
+    districts = Districts.query.order_by(Districts.name_bn.asc()).all()
+    upazilas = Upazilas.query.order_by(Upazilas.name_bn.asc()).all()
+
+    if request.method == 'POST':
+        quantity_raw = (request.form.get('quantity') or '').strip()
+        unit = (request.form.get('unit') or stock.unit or 'kg').strip() or 'kg'
+        expected_price_raw = (request.form.get('expected_price') or '').strip()
+        district_id = (request.form.get('district_id') or '').strip()
+        upazila_id = (request.form.get('upazila_id') or '').strip()
+        location_details = (request.form.get('location_details') or '').strip()
+        photo_url = (request.form.get('photo_url') or '').strip()
+        description = (request.form.get('description') or '').strip()
+
+        if quantity_raw:
+            try:
+                stock.quantity = Decimal(quantity_raw)
+            except Exception:
+                return render_template(
+                    'home/farmer-edit-stock.html',
+                    segment='post-crop',
+                    stock=stock,
+                    crops=crops,
+                    districts=districts,
+                    upazilas=upazilas,
+                    msg='পরিমাণ সঠিক নয়।'
+                )
+
+        stock.unit = unit
+
+        if expected_price_raw:
+            try:
+                stock.expected_price = Decimal(expected_price_raw)
+            except Exception:
+                stock.expected_price = None
+        else:
+            stock.expected_price = None
+
+        stock.district_id = int(district_id) if district_id else None
+        stock.upazila_id = int(upazila_id) if upazila_id else None
+        stock.location_details = location_details or None
+        stock.photo_url = photo_url or None
+        stock.description = description or None
+
+        db.session.commit()
+        return redirect('/farmer/dashboard')
+
+    return render_template(
+        'home/farmer-edit-stock.html',
+        segment='post-crop',
+        stock=stock,
+        crops=crops,
+        districts=districts,
+        upazilas=upazilas,
+        msg=None
+    )
+
+
+@blueprint.route('/buyer/post-demand', methods=['GET', 'POST'])
+@login_required
+def buyer_post_demand():
+    if not _role_required('buyer'):
+        return render_template('home/page-403.html'), 403
+
+    crops = Crops.query.order_by(Crops.name_bn.asc()).all()
+    districts = Districts.query.order_by(Districts.name_bn.asc()).all()
+    upazilas = Upazilas.query.order_by(Upazilas.name_bn.asc()).all()
+
+    if request.method == 'POST':
+        crop_id = (request.form.get('crop_id') or '').strip()
+        quantity_raw = (request.form.get('quantity') or '').strip()
+        unit = (request.form.get('unit') or 'kg').strip() or 'kg'
+        expected_price_raw = (request.form.get('expected_price') or '').strip()
+        district_id = (request.form.get('district_id') or '').strip()
+        upazila_id = (request.form.get('upazila_id') or '').strip()
+        contact_phone = (request.form.get('contact_phone') or '').strip()
+        contact_email = (request.form.get('contact_email') or '').strip()
+        description = (request.form.get('description') or '').strip()
+
+        if not crop_id or not quantity_raw:
+            return render_template(
+                'home/buyer-post-demand.html',
+                segment='post-demand',
+                crops=crops,
+                districts=districts,
+                upazilas=upazilas,
+                msg='ফসল এবং পরিমাণ বাধ্যতামূলক।'
+            )
+
+        try:
+            quantity = Decimal(quantity_raw)
+        except Exception:
+            return render_template(
+                'home/buyer-post-demand.html',
+                segment='post-demand',
+                crops=crops,
+                districts=districts,
+                upazilas=upazilas,
+                msg='পরিমাণ সঠিক নয়।'
+            )
+
+        expected_price = None
+        if expected_price_raw:
+            try:
+                expected_price = Decimal(expected_price_raw)
+            except Exception:
+                expected_price = None
+
+        req_row = BuyerRequests(
+            buyer_id=current_user.id,
+            crop_id=int(crop_id),
+            quantity=quantity,
+            unit=unit,
+            expected_price=expected_price,
+            district_id=int(district_id) if district_id else None,
+            upazila_id=int(upazila_id) if upazila_id else None,
+            contact_phone=contact_phone or (current_user.phone if hasattr(current_user, 'phone') else None),
+            contact_email=contact_email or (current_user.email if hasattr(current_user, 'email') else None),
+            description=description or None,
+            status='active',
+        )
+
+        db.session.add(req_row)
+        db.session.commit()
+
+        return redirect('/buyer/dashboard')
+
+    return render_template(
+        'home/buyer-post-demand.html',
+        segment='post-demand',
+        crops=crops,
+        districts=districts,
+        upazilas=upazilas,
+        msg=None
+    )
+
 @blueprint.route('/map')
 def map_page():
     """Bangladesh Map"""
-    return render_template('home/map.html', segment='map')
+    google_maps_api_key = config('GOOGLE_MAPS_API_KEY', default='')
+    return render_template('home/map.html', segment='map', google_maps_api_key=google_maps_api_key)
+
+
+@blueprint.route('/proversion')
+def proversion():
+    return redirect(url_for('home_blueprint.index'))
 
 @blueprint.route('/crop-info')
 @blueprint.route('/crop-info/<crop_name>')

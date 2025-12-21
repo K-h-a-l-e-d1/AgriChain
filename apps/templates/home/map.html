@@ -134,10 +134,47 @@
 {% endblock content %}
 
 {% block javascripts %}
-<!-- Load Google Maps API -->
-<!-- Note: For production, replace YOUR_API_KEY with your actual Google Maps API key -->
-<!-- For development/demo, you can use a placeholder or get free API key from Google Cloud Console -->
-<script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&libraries=places&callback=initMap" async defer></script>
+{% if google_maps_api_key %}
+<script>
+  function showMapLoadError(message) {
+    const el = document.getElementById('bangladeshMap');
+    if (!el) return;
+    el.innerHTML =
+      '<div style="display: flex; align-items: center; justify-content: center; height: 100%; background: #f8f9fa; border-radius: 4px;">' +
+      '<div class="text-center p-4">' +
+      '<i class="ni ni-map-big text-danger" style="font-size: 3rem;"></i>' +
+      '<h5 class="bangla-text mt-3">মানচিত্র লোড করতে সমস্যা</h5>' +
+      '<p class="bangla-text text-muted">' + message + '</p>' +
+      '</div>' +
+      '</div>';
+  }
+
+  window.gm_authFailure = function () {
+    showMapLoadError('Google Maps API key সক্রিয় নয় বা Billing/Permissions সমস্যা আছে। দয়া করে API key যাচাই করুন।');
+  };
+
+  window.handleGoogleMapsScriptError = function () {
+    showMapLoadError('Google Maps Script লোড হয়নি। ইন্টারনেট/ডোমেইন রেস্ট্রিকশন/API key যাচাই করুন।');
+  };
+</script>
+
+<script src="https://maps.googleapis.com/maps/api/js?key={{ google_maps_api_key }}&libraries=places&callback=initMap" async defer onerror="handleGoogleMapsScriptError()"></script>
+{% else %}
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const el = document.getElementById('bangladeshMap');
+    if (!el) return;
+    el.innerHTML =
+      '<div style="display: flex; align-items: center; justify-content: center; height: 100%; background: #f8f9fa; border-radius: 4px;">' +
+      '<div class="text-center p-4">' +
+      '<i class="ni ni-map-big text-danger" style="font-size: 3rem;"></i>' +
+      '<h5 class="bangla-text mt-3">মানচিত্র লোড করতে সমস্যা</h5>' +
+      '<p class="bangla-text text-muted">Google Maps API key প্রয়োজন। দয়া করে API key যোগ করুন।</p>' +
+      '</div>' +
+      '</div>';
+  });
+</script>
+{% endif %}
 
 <script>
   let map;
@@ -214,17 +251,16 @@
 
       // Info window with Bangla text
       const infoWindow = new google.maps.InfoWindow({
-        content: `
-          <div class="bangla-text" style="padding: 10px; min-width: 200px;">
-            <h6 style="font-weight: bold; margin-bottom: 8px;">${district.name}</h6>
-            <p class="mb-1" style="font-size: 14px;">${district.crop}: <strong>${district.price} টাকা/কেজি</strong></p>
-            <a href="/price-dashboard?district=${encodeURIComponent(district.name_en)}" 
-               class="btn btn-sm btn-primary" 
-               style="margin-top: 5px; text-decoration: none;">
-              বিস্তারিত দেখুন
-            </a>
-          </div>
-        `
+        content:
+          '<div class="bangla-text" style="padding: 10px; min-width: 200px;">' +
+          '<h6 style="font-weight: bold; margin-bottom: 8px;">' + district.name + '</h6>' +
+          '<p class="mb-1" style="font-size: 14px;">' + district.crop + ': <strong>' + district.price + ' টাকা/কেজি</strong></p>' +
+          '<a href="/price-dashboard?district=' + encodeURIComponent(district.name_en) + '" ' +
+          'class="btn btn-sm btn-primary" ' +
+          'style="margin-top: 5px; text-decoration: none;">' +
+          'বিস্তারিত দেখুন' +
+          '</a>' +
+          '</div>'
       });
 
       marker.addListener('click', () => {
@@ -235,16 +271,14 @@
     } catch (error) {
       console.error('Error initializing map:', error);
       // Show error message in map container
-      document.getElementById('bangladeshMap').innerHTML = `
-        <div style="display: flex; align-items: center; justify-content: center; height: 100%; background: #f8f9fa; border-radius: 4px;">
-          <div class="text-center p-4">
-            <i class="ni ni-map-big text-danger" style="font-size: 3rem;"></i>
-            <h5 class="bangla-text mt-3">মানচিত্র লোড করতে সমস্যা</h5>
-            <p class="bangla-text text-muted">Google Maps API key প্রয়োজন। দয়া করে API key যোগ করুন।</p>
-            <p class="text-sm text-muted">Development: Use placeholder key or get free API key from Google Cloud Console</p>
-          </div>
-        </div>
-      `;
+      document.getElementById('bangladeshMap').innerHTML =
+        '<div style="display: flex; align-items: center; justify-content: center; height: 100%; background: #f8f9fa; border-radius: 4px;">' +
+        '<div class="text-center p-4">' +
+        '<i class="ni ni-map-big text-danger" style="font-size: 3rem;"></i>' +
+        '<h5 class="bangla-text mt-3">মানচিত্র লোড করতে সমস্যা</h5>' +
+        '<p class="bangla-text text-muted">Google Maps API key প্রয়োজন। দয়া করে API key যোগ করুন।</p>' +
+        '</div>' +
+        '</div>';
     }
   }
 
@@ -261,3 +295,7 @@
     initMap();
   }
 
+</script>
+
+
+{% endblock javascripts %}
